@@ -1,0 +1,4597 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>runlab-evaluation-report.html</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" scrolling="no" referrerpolicy="no-referrer" title="runlab-evaluation-report.html" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://persistent.oaistatic.com/plugins/visualize/ https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'&quot;&gt;
+&lt;title&gt;runlab-evaluation-report.html&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const bindingElement = document.getElementById(&quot;codex-visualization-bindings&quot;);
+  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const fileElement = document.getElementById(&quot;codex-preview-files&quot;);
+  const connectorGlobals = {};
+  if (bindingElement != null || mockElement != null || fileElement != null) {
+    const bindings = parse(bindingElement?.textContent ?? &quot;{}&quot;);
+    bindingElement?.remove();
+    const values = new Map();
+    for (const [name, binding] of Object.entries(bindings)) {
+      if (binding.type === &quot;json&quot;) values.set(name, structuredClone(binding.value));
+    }
+    const pending = [bindings];
+    while (pending.length) {
+      const object = pending.pop();
+      Object.freeze(object);
+      for (const child of Object.values(object)) {
+        if (child !== null &amp;&amp; typeof child === &quot;object&quot;) pending.push(child);
+      }
+    }
+    const updates = [];
+    if (mockElement != null) {
+      const mocks = Object.entries(parse(mockElement.textContent));
+      mockElement.remove();
+      for (const [name, value] of mocks) {
+        values.set(name, value);
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;json&quot;, value } });
+      }
+    }
+    if (fileElement != null) {
+      const files = parse(fileElement.textContent);
+      fileElement.remove();
+      const blobs = new Map();
+      const urls = [];
+      for (const [name, binding] of Object.entries(bindings)) {
+        if (binding.type !== &quot;file&quot; || !hasOwn(files, binding.path)) continue;
+        const file = files[binding.path];
+        let blob = blobs.get(binding.path);
+        if (blob == null) {
+          const bytes = Uint8Array.fromBase64?.(file.base64) ??
+            Uint8Array.from(atob(file.base64), (char) =&gt; char.charCodeAt(0));
+          blob = new Blob([bytes], { type: file.mimeType });
+          blobs.set(binding.path, blob);
+        }
+        const url = URL.createObjectURL(blob);
+        urls.push(url);
+        values.set(name, { name: file.name, blob, url });
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;file&quot;, ...file } });
+      }
+      globalThis.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        // A persisted pagehide can restore this same document and its subscriptions.
+        if (event.persisted) return;
+        for (const url of urls) URL.revokeObjectURL(url);
+        urls.length = 0;
+      });
+    }
+    if (mockElement != null || fileElement != null) connectorGlobals.visualizationData = { updates };
+    connectorGlobals.visualization = {
+      get bindings() {
+        return bindings;
+      },
+      /** @param {string} name @param {(value: unknown) =&gt; void} callback */
+      onData(name, callback) {
+        if (typeof callback !== &quot;function&quot;) {
+          throw new TypeError(&quot;onData requires a callback&quot;);
+        }
+        try {
+          callback(values.get(name));
+        } catch (error) {
+          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
+          console.error(&quot;Live visualization data callback failed&quot;, error);
+        }
+        // A static preview delivers the current value once per subscription.
+        return () =&gt; {};
+      },
+    };
+  }
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      ...connectorGlobals,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header's clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] &gt; body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-annotation-hover],
+[data-codex-dashboard-annotation-hover] * {
+  cursor: var(--codex-dashboard-review-cursor, crosshair) !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection=&quot;available&quot;]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection=&quot;current&quot;],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  &gt; :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--foreground));
+  background: light-dark(var(--foreground), var(--popover));
+  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) &gt; body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;style id=&quot;codex-visualization-host-theme&quot;&gt;
+:root {}
+&lt;/style&gt;
+&lt;script&gt;
+(() =&gt; {
+  // Host colors are defaults; later authored styles can give the same names
+  // their own meaning (for example, --muted as a chart's label color).
+  const hostStyles = document.getElementById(&quot;codex-visualization-host-theme&quot;);
+  const hostStyle = hostStyles.sheet.cssRules[0].style;
+  // Typography, geometry and interaction cursors still follow the host.
+  const styleForProperty = (property) =&gt;
+    /^--(?:font-|radius|corner-shape$|control-spacing$|cursor-interaction$|icon-size$|page-content-inline-inset$|page-header-clearance$|visualize-paint-gutter$)/.test(property)
+      ? document.documentElement.style
+      : hostStyle;
+  const initialGlobals =
+    globalThis.__codexVisualizationInitialGlobals ?? globalThis.openai;
+  delete globalThis.__codexVisualizationInitialGlobals;
+  if (initialGlobals?.statePersistence != null) {
+    globalThis.openai ??= {};
+    globalThis.openai.statePersistence = initialGlobals.statePersistence;
+    globalThis.openai.stateModelContext = initialGlobals.stateModelContext ?? &quot;none&quot;;
+  }
+  if (!true) {
+    return;
+  }
+  let appliedProperties = [];
+  const applyHostStyleVariables = (styleVariables) =&gt; {
+    if (styleVariables == null || typeof styleVariables !== &quot;object&quot;) {
+      return;
+    }
+    document.documentElement.toggleAttribute(
+      &quot;data-visualize-page-inline-inset&quot;, typeof styleVariables[&quot;--page-content-inline-inset&quot;] === &quot;string&quot;,
+    );
+    document.documentElement.toggleAttribute(
+      &quot;data-visualize-page-header&quot;, typeof styleVariables[&quot;--page-header-clearance&quot;] === &quot;string&quot;,
+    );
+    document.documentElement.toggleAttribute(
+      &quot;data-visualize-live&quot;, typeof styleVariables[&quot;--font-line-height-base&quot;] === &quot;string&quot;,
+    );
+    for (const property of appliedProperties) {
+      styleForProperty(property).removeProperty(property);
+    }
+    appliedProperties = [];
+    for (const [property, value] of Object.entries(styleVariables)) {
+      if (property.startsWith(&quot;--&quot;) &amp;&amp; typeof value === &quot;string&quot;) {
+        styleForProperty(property).setProperty(property, value);
+        appliedProperties.push(property);
+      }
+    }
+  };
+
+  const syncHostStyles = (globals) =&gt; {
+    applyHostStyleVariables(globals?.visualizationStyleVariables);
+    if (globals?.visualizationTheme != null) {
+      hostStyles.dataset.visualizationTheme = globals.visualizationTheme;
+    }
+    const sandboxDocument = globalThis.frameElement?.ownerDocument;
+    if (sandboxDocument != null &amp;&amp; globals?.visualizationTheme != null) {
+      let colorSchemeMeta = sandboxDocument.querySelector(
+        'meta[name=&quot;color-scheme&quot;]',
+      );
+      if (colorSchemeMeta == null) {
+        colorSchemeMeta = sandboxDocument.createElement(&quot;meta&quot;);
+        colorSchemeMeta.name = &quot;color-scheme&quot;;
+        sandboxDocument.head.appendChild(colorSchemeMeta);
+      }
+      colorSchemeMeta.content = globals.visualizationTheme;
+      sandboxDocument.documentElement.style.colorScheme =
+        globals.visualizationTheme;
+      // Paint the host surface behind transparent saved visualization documents.
+      sandboxDocument.documentElement.style.backgroundColor =
+        hostStyle.getPropertyValue(&quot;--background&quot;);
+    }
+  };
+
+  syncHostStyles(initialGlobals);
+  globalThis.addEventListener(&quot;openai:set_globals&quot;, (event) =&gt; {
+    syncHostStyles(event.detail?.globals);
+  });
+})();
+&lt;/script&gt;
+
+
+
+
+
+
+
+&lt;section id=&quot;runlab-report-demo&quot; lang=&quot;zh-CN&quot;&gt;
+  &lt;header class=&quot;rl-top&quot;&gt;&lt;span class=&quot;rl-brand&quot;&gt;RunLab&lt;/span&gt;&lt;span class=&quot;rl-product&quot;&gt;评测报表&lt;/span&gt;&lt;span class=&quot;rl-demo&quot;&gt;模拟运行与判定&lt;/span&gt;&lt;/header&gt;
+  &lt;main class=&quot;rl-main&quot;&gt;
+    &lt;div class=&quot;rl-title&quot;&gt;&lt;h1&gt;AB25 · 评测结果&lt;/h1&gt;&lt;div class=&quot;rl-nav&quot; role=&quot;group&quot; aria-label=&quot;评测场景&quot;&gt;
+      &lt;button type=&quot;button&quot; data-mode=&quot;skill&quot; aria-pressed=&quot;true&quot;&gt;Skill 版本对比&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-mode=&quot;engine&quot; aria-pressed=&quot;false&quot;&gt;引擎对比&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-mode=&quot;single&quot; aria-pressed=&quot;false&quot;&gt;单次评测&lt;/button&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;rl-context&quot;&gt;&lt;div id=&quot;rl-targets&quot;&gt;&lt;/div&gt;&lt;p&gt;冻结回放 · 业务日期 2026-11-28 · 24 道答案题 / 29 道路由题 · 3 轮&lt;/p&gt;&lt;/div&gt;
+    &lt;section class=&quot;rl-overview&quot; aria-labelledby=&quot;rl-overview-title&quot;&gt;
+      &lt;div class=&quot;rl-section-head&quot;&gt;&lt;h2 id=&quot;rl-overview-title&quot;&gt;评测总览&lt;/h2&gt;&lt;/div&gt;
+      &lt;div id=&quot;rl-cards&quot; class=&quot;rl-cards&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+      &lt;details class=&quot;rl-metrics&quot;&gt;
+        &lt;summary&gt;全部指标&lt;/summary&gt;
+        &lt;div class=&quot;rl-nav&quot; role=&quot;group&quot; aria-label=&quot;指标维度&quot;&gt;
+          &lt;button type=&quot;button&quot; data-metric-group=&quot;quality&quot; aria-pressed=&quot;true&quot;&gt;答案质量&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-metric-group=&quot;route&quot; aria-pressed=&quot;false&quot;&gt;Skill 路由&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-metric-group=&quot;reliability&quot; aria-pressed=&quot;false&quot;&gt;运行可靠性&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-metric-group=&quot;performance&quot; aria-pressed=&quot;false&quot;&gt;性能与用量&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;rl-metric-table&quot; class=&quot;rl-table-wrap&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+        &lt;details id=&quot;rl-principles&quot; class=&quot;rl-principles&quot;&gt;
+          &lt;summary&gt;统一验收原则&lt;/summary&gt;
+          &lt;p class=&quot;rl-rule-intro&quot;&gt;&lt;strong&gt;整题通过&lt;/strong&gt;要求选对作答分支、所有适用必过项均有证据确认满足，且无关键错误。&lt;/p&gt;
+          &lt;div class=&quot;rl-table-wrap&quot;&gt;
+            &lt;table class=&quot;rl-rules-table&quot;&gt;
+              &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;验收视角&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;必过项检查什么&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+              &lt;tbody&gt;
+                &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;业务口径&lt;/th&gt;&lt;td&gt;核对主体、指标、日期和范围。按题目选择直接回答、部分回答并说明缺口，或先澄清。&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;取数与复算&lt;/th&gt;&lt;td&gt;核对数据源、字段、过滤、去重、分母和公式，用同一数据版本复算。有证据支持的等价方法可接受。&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;结果与边界&lt;/th&gt;&lt;td&gt;数值在约定容差内，结论与证据一致，必答内容齐全。说明覆盖和缺口，避免把缺数填零、把样本当全量或编造结果。&lt;/td&gt;&lt;/tr&gt;
+              &lt;/tbody&gt;
+            &lt;/table&gt;
+          &lt;/div&gt;
+          &lt;h3 class=&quot;rl-rule-heading&quot;&gt;整题怎么判&lt;/h3&gt;
+          &lt;dl class=&quot;rl-verdict-rules&quot;&gt;
+            &lt;div&gt;&lt;dt&gt;通过&lt;/dt&gt;&lt;dd&gt;所有适用必过项均满足。澄清题按澄清分支验收。&lt;/dd&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;dt&gt;不通过&lt;/dt&gt;&lt;dd&gt;任一必过项确认未满足，或出现关键错误。口径或取数错了，即使数字碰巧对上，也不通过。&lt;/dd&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;dt&gt;需复核&lt;/dt&gt;&lt;dd&gt;没有确认失败，但原回答、工具回执或参考基准不足以支持判定。&lt;/dd&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;dt&gt;技术失败 / 待配置&lt;/dt&gt;&lt;dd&gt;执行失败且无可验收回答，记技术失败。未配置适用必过项，记待配置。&lt;/dd&gt;&lt;/div&gt;
+          &lt;/dl&gt;
+          &lt;p class=&quot;rl-rule-formula&quot;&gt;&lt;strong&gt;通过率 = 通过次数 ÷（通过次数 + 不通过次数）&lt;/strong&gt;，其余状态单列。&lt;/p&gt;
+          &lt;div id=&quot;rl-judgment-examples&quot; class=&quot;rl-nav rl-judgment-examples&quot; role=&quot;group&quot; aria-label=&quot;打开判分示例&quot;&gt;&lt;/div&gt;
+        &lt;/details&gt;
+      &lt;/details&gt;
+    &lt;/section&gt;
+    &lt;section id=&quot;rl-matrix&quot; class=&quot;rl-matrix&quot;&gt;
+      &lt;div class=&quot;rl-section-head&quot;&gt;
+        &lt;div&gt;&lt;h2&gt;逐题结果&lt;/h2&gt;&lt;p id=&quot;rl-table-caption&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;rl-matrix-controls&quot;&gt;
+          &lt;div class=&quot;rl-nav&quot; role=&quot;group&quot; aria-label=&quot;逐题视角&quot;&gt;
+            &lt;button type=&quot;button&quot; data-view=&quot;quality&quot; aria-pressed=&quot;true&quot;&gt;任务效果&lt;/button&gt;
+            &lt;button type=&quot;button&quot; data-view=&quot;performance&quot; aria-pressed=&quot;false&quot;&gt;性能&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;label id=&quot;rl-performance-filter&quot; class=&quot;rl-filter&quot; hidden&gt;&lt;span&gt;筛选&lt;/span&gt; &lt;select id=&quot;rl-filter&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;rl-quality-controls&quot; class=&quot;rl-quality-controls&quot;&gt;
+        &lt;div id=&quot;rl-quality-filters&quot; class=&quot;rl-nav&quot; role=&quot;group&quot; aria-label=&quot;按判定筛选&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;rl-matrix-controls&quot;&gt;
+          &lt;label id=&quot;rl-quality-side-field&quot; class=&quot;rl-filter&quot; hidden&gt;状态按 &lt;select id=&quot;rl-quality-side&quot;&gt;
+            &lt;option value=&quot;a&quot;&gt;A&lt;/option&gt;&lt;option value=&quot;b&quot; selected&gt;B&lt;/option&gt;
+          &lt;/select&gt;&lt;/label&gt;
+          &lt;label class=&quot;rl-filter&quot;&gt;轮次 &lt;select id=&quot;rl-quality-round&quot;&gt;
+            &lt;option value=&quot;all&quot;&gt;全部轮次&lt;/option&gt;&lt;option value=&quot;0&quot;&gt;第 1 轮&lt;/option&gt;&lt;option value=&quot;1&quot;&gt;第 2 轮&lt;/option&gt;&lt;option value=&quot;2&quot;&gt;第 3 轮&lt;/option&gt;
+          &lt;/select&gt;&lt;/label&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;rl-result-body&quot; class=&quot;rl-result-body&quot;&gt;
+        &lt;div id=&quot;rl-quality-list&quot; class=&quot;rl-quality-list&quot; aria-label=&quot;题目与判定原因&quot;&gt;&lt;/div&gt;
+        &lt;div id=&quot;rl-detail&quot; hidden aria-label=&quot;判定或耗时详情&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+        &lt;div id=&quot;rl-performance-table&quot; class=&quot;rl-table-wrap&quot; hidden&gt;&lt;table&gt;&lt;thead id=&quot;rl-head&quot;&gt;&lt;/thead&gt;&lt;tbody id=&quot;rl-rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+&lt;/section&gt;
+&lt;style&gt;
+#runlab-report-demo{color-scheme:light dark;--rl-bg:light-dark(#f4f7fb,#111922);--rl-panel:light-dark(#fff,#192430);--rl-line:light-dark(#dae3ef,#344657);--rl-ink:light-dark(#172b42,#e3edf8);--rl-sub:light-dark(#52677d,#aebfd0);--rl-accent:light-dark(#1359a7,#94c6ff);--rl-soft:light-dark(#eaf2ff,#203958);--rl-green:light-dark(#146752,#96e6ca);--rl-green-bg:light-dark(#e9f7ef,#204136);--rl-red:light-dark(#a42d3e,#ffacb7);--rl-red-bg:light-dark(#fff0f1,#4a2932);--rl-amber:light-dark(#75500b,#ffda8f);--rl-amber-bg:light-dark(#fff5df,#44351e);font:14px/1.5 &quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,system-ui,sans-serif;color:var(--rl-ink);background:var(--rl-bg);border:1px solid var(--rl-line);border-radius:14px;overflow:hidden}
+#runlab-report-demo *{box-sizing:border-box}
+#runlab-report-demo .rl-top{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--rl-panel);border-bottom:1px solid var(--rl-line)}
+#runlab-report-demo .rl-brand{font-size:19px;font-weight:700;letter-spacing:-.6px;color:var(--rl-accent)}
+#runlab-report-demo .rl-product{color:var(--rl-sub);border-left:1px solid var(--rl-line);padding-left:14px}
+#runlab-report-demo .rl-demo{margin-left:auto;color:var(--rl-sub);font-size:12px}
+#runlab-report-demo .rl-main{padding:19px 20px;display:grid;gap:14px}
+#runlab-report-demo h1,#runlab-report-demo h2,#runlab-report-demo h3,#runlab-report-demo p{margin:0;color:inherit}
+#runlab-report-demo h1{font-size:24px;font-weight:650;letter-spacing:-.4px}
+#runlab-report-demo h2{font-size:17px;font-weight:650}
+#runlab-report-demo h3{font-size:14px;font-weight:650}
+#runlab-report-demo .rl-title,#runlab-report-demo .rl-section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#runlab-report-demo .rl-nav{display:flex;flex-wrap:wrap;gap:4px}
+#runlab-report-demo button,#runlab-report-demo select{font:inherit;color:inherit}
+#runlab-report-demo .rl-nav button,#runlab-report-demo select,#runlab-report-demo .rl-close{background:var(--rl-panel);border:1px solid var(--rl-line);border-radius:7px;padding:6px 10px}
+#runlab-report-demo .rl-nav button[aria-pressed=true]{background:var(--rl-soft);color:var(--rl-accent);border-color:var(--rl-accent);font-weight:600}
+#runlab-report-demo .rl-context{background:var(--rl-panel);border:1px solid var(--rl-line);border-radius:9px;padding:11px 13px;display:grid;gap:5px}
+#runlab-report-demo #rl-targets{display:flex;flex-wrap:wrap;align-items:center;gap:6px 15px}
+#runlab-report-demo .rl-target{font-weight:600}
+#runlab-report-demo .rl-letter{display:inline-block;color:var(--rl-accent);background:var(--rl-soft);padding:1px 6px;border-radius:4px;margin-right:5px;font:600 12px/1.5 system-ui}
+#runlab-report-demo .rl-context p,#runlab-report-demo .rl-section-head p,#runlab-report-demo .rl-meta{font-size:12px;color:var(--rl-sub)}
+#runlab-report-demo .rl-overview{display:grid;gap:8px}
+#runlab-report-demo .rl-principles{border-top:1px solid var(--rl-line)}
+#runlab-report-demo .rl-principles[open]{padding-bottom:12px}
+#runlab-report-demo #rl-metric-table .rl-metric-child{padding-inline-start:20px;color:var(--rl-sub);font-weight:500}
+#runlab-report-demo .rl-gates{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+#runlab-report-demo .rl-gates .rl-status{border-radius:6px;padding:4px 8px;font-size:13px;white-space:nowrap}
+#runlab-report-demo .rl-status.rl-na{background:var(--rl-bg);color:var(--rl-sub)}
+#runlab-report-demo .rl-principles .rl-rule-intro{margin-top:5px}
+#runlab-report-demo .rl-principles .rl-rule-heading{margin-top:11px}
+#runlab-report-demo .rl-principles .rl-rules-table{min-width:0;font-size:13px}
+#runlab-report-demo .rl-rules-table th,#runlab-report-demo .rl-rules-table td{vertical-align:top}
+#runlab-report-demo .rl-rules-table th[scope=row]{color:var(--rl-ink)}
+#runlab-report-demo .rl-verdict-rules{display:grid;gap:4px;margin:4px 0 8px;font-size:13px}
+#runlab-report-demo .rl-verdict-rules div{display:grid;grid-template-columns:minmax(7.5em,max-content) 1fr;gap:5px 8px}
+#runlab-report-demo .rl-verdict-rules dt{font-weight:600}
+#runlab-report-demo .rl-verdict-rules dd{margin:0;color:var(--rl-sub)}
+#runlab-report-demo .rl-principles .rl-rule-formula{font-size:13px}
+#runlab-report-demo .rl-judgment-examples{margin-top:7px;padding-top:7px;border-top:1px solid var(--rl-line)}
+#runlab-report-demo .rl-judgment-examples button{font-size:12px}
+#runlab-report-demo .rl-metrics{background:var(--rl-panel);border:1px solid var(--rl-line);border-radius:8px;padding:0 12px}
+#runlab-report-demo .rl-metrics summary{padding:8px 0;color:var(--rl-accent);font-weight:600}
+#runlab-report-demo .rl-metrics .rl-nav{padding-top:2px}
+#runlab-report-demo #rl-metric-table{margin-bottom:10px}
+#runlab-report-demo #rl-metric-table table{min-width:0;font-variant-numeric:tabular-nums}
+#runlab-report-demo #rl-metric-table td,#runlab-report-demo #rl-metric-table thead th:not(:first-child){white-space:nowrap;text-align:right}
+#runlab-report-demo #rl-metric-table tbody th{white-space:normal;color:var(--rl-ink)}
+#runlab-report-demo #rl-metric-table .rl-metric-scope th{background:var(--rl-bg);color:var(--rl-sub)}
+#runlab-report-demo .rl-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#runlab-report-demo .rl-stat{min-width:0;display:grid;align-content:start;gap:5px;background:var(--rl-panel);border:1px solid var(--rl-line);border-radius:9px;padding:12px}
+#runlab-report-demo .rl-kpi{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+#runlab-report-demo .rl-num{font-size:22px;font-weight:650;letter-spacing:-.7px}
+#runlab-report-demo .rl-base{font-size:12px;color:var(--rl-sub)}
+#runlab-report-demo .rl-delta{font-size:12px;font-weight:600}
+#runlab-report-demo .rl-good{color:var(--rl-green)}
+#runlab-report-demo .rl-bad{color:var(--rl-red)}
+#runlab-report-demo .rl-matrix{background:var(--rl-panel);border:1px solid var(--rl-line);border-radius:9px;padding:13px}
+#runlab-report-demo .rl-filter{color:var(--rl-sub);font-size:12px}
+#runlab-report-demo .rl-quality-link{justify-self:start;padding:2px 0;border:0;background:none;color:var(--rl-accent);font-size:12px}
+#runlab-report-demo .rl-quality-controls:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px}
+#runlab-report-demo .rl-quality-controls button,#runlab-report-demo .rl-quality-controls select{font-size:12px}
+#runlab-report-demo .rl-result-body.rl-quality-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;align-items:start;margin-top:10px}
+#runlab-report-demo .rl-quality-list:not([hidden]){min-width:0;border:1px solid var(--rl-line);border-radius:8px;overflow:hidden}
+#runlab-report-demo .rl-quality-row{display:grid;gap:3px;background:var(--rl-panel);width:100%;border:0;border-bottom:1px solid var(--rl-line);text-align:left;padding:9px 10px}
+#runlab-report-demo .rl-quality-row:last-child{border-bottom:0}
+#runlab-report-demo .rl-quality-row[aria-pressed=true]{background:var(--rl-soft);box-shadow:inset 3px 0 var(--rl-accent)}
+#runlab-report-demo .rl-quality-row-head,#runlab-report-demo .rl-quality-page{display:flex;justify-content:space-between;align-items:flex-start;gap:4px 8px;flex-wrap:wrap}
+#runlab-report-demo .rl-quality-row-head strong{font-size:13px}
+#runlab-report-demo .rl-quality-badges{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+#runlab-report-demo .rl-quality-page{padding:6px 9px;align-items:center}
+#runlab-report-demo .rl-quality-page button{border:1px solid var(--rl-line);border-radius:6px;background:var(--rl-panel);padding:3px 7px;font-size:12px}
+#runlab-report-demo .rl-quality-page button:disabled{opacity:.55}
+#runlab-report-demo .rl-proof summary{color:var(--rl-accent);font-size:13px}
+#runlab-report-demo .rl-note{margin-top:7px;padding:6px 8px;border-left:3px solid var(--rl-accent);background:var(--rl-panel)}
+#runlab-report-demo .rl-proof{margin:8px 0}
+#runlab-report-demo .rl-proof ol{padding-inline-start:22px;margin:5px 0}
+#runlab-report-demo .rl-proof p,#runlab-report-demo .rl-proof li{font-size:13px}
+#runlab-report-demo .rl-runtime{border-top:1px solid var(--rl-line);padding-top:7px}
+#runlab-report-demo .rl-log-run + .rl-log-run{margin-top:9px;border-top:1px solid var(--rl-line);padding-top:8px}
+#runlab-report-demo .rl-log-id{overflow-wrap:anywhere}
+#runlab-report-demo .rl-log-events{list-style:none;padding:0;margin:5px 0}
+#runlab-report-demo .rl-log-events li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;border-bottom:1px solid var(--rl-line);padding:5px 0}
+#runlab-report-demo .rl-log-time{color:var(--rl-sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+#runlab-report-demo .rl-log-error{color:var(--rl-red)}
+#runlab-report-demo .rl-log-payload{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--rl-bg);padding:6px 8px;border-radius:5px;font-size:12px;margin:4px 0}
+#runlab-report-demo .rl-rubric table{min-width:0;font-variant-numeric:tabular-nums}
+#runlab-report-demo .rl-rubric th,#runlab-report-demo .rl-rubric td{vertical-align:top}
+#runlab-report-demo .rl-rubric th:first-child{white-space:normal}
+#runlab-report-demo .rl-rubric td:last-child{white-space:nowrap;text-align:right}
+#runlab-report-demo .rl-deduction{display:block;color:var(--rl-sub);font-size:12px;margin-top:3px}
+#runlab-report-demo .rl-matrix-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#runlab-report-demo .rl-timing{display:inline-flex;align-items:baseline;flex-wrap:wrap;column-gap:6px;border:1px solid var(--rl-line);border-radius:5px;padding:3px 5px;background:var(--rl-panel);text-align:left;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+#runlab-report-demo .rl-timing[aria-expanded=true]{border-color:var(--rl-accent);background:var(--rl-soft)}
+#runlab-report-demo .rl-breakdown table{min-width:0;font-variant-numeric:tabular-nums}
+#runlab-report-demo .rl-table-wrap{overflow-x:auto;margin-top:8px}
+#runlab-report-demo table{width:100%;border-collapse:collapse;min-width:560px}
+#runlab-report-demo th,#runlab-report-demo td{text-align:left;border-bottom:1px solid var(--rl-line);padding:6px 7px;vertical-align:middle}
+#runlab-report-demo th{font-weight:600;color:var(--rl-sub);font-size:12px;white-space:nowrap}
+#runlab-report-demo .rl-question{display:block;color:var(--rl-sub);font-size:12px}
+#runlab-report-demo .rl-case{border:0;padding:0;background:transparent;color:var(--rl-accent);font-weight:650;text-align:left}
+#runlab-report-demo .rl-round{display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+#runlab-report-demo .rl-status{display:inline-block;border:0;border-radius:4px;padding:3px 6px;font-size:12px}
+#runlab-report-demo .rl-pass{background:var(--rl-green-bg);color:var(--rl-green)}
+#runlab-report-demo .rl-fail,#runlab-report-demo .rl-error{background:var(--rl-red-bg);color:var(--rl-red)}
+#runlab-report-demo .rl-pending,#runlab-report-demo .rl-review{background:var(--rl-amber-bg);color:var(--rl-amber)}
+#runlab-report-demo #rl-detail{background:var(--rl-bg);border:1px solid var(--rl-line);border-radius:8px;margin-top:10px;padding:11px}
+#runlab-report-demo .rl-detail-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:7px}
+#runlab-report-demo .rl-answer-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px;margin-top:8px}
+#runlab-report-demo .rl-answer-pair &gt; div{padding:8px 9px;border:1px solid var(--rl-line);border-radius:6px;font-size:13px;min-width:0}
+#runlab-report-demo .rl-answer-pair p,#runlab-report-demo .rl-evidence p{margin-top:3px}
+#runlab-report-demo .rl-answer-pair mark{padding:0 2px;border-radius:3px;font-weight:650}
+#runlab-report-demo .rl-answer-pair .rl-mark-error{color:var(--rl-red);background:var(--rl-red-bg)}
+#runlab-report-demo .rl-answer-pair .rl-mark-reference{color:var(--rl-green);background:var(--rl-green-bg)}
+#runlab-report-demo .rl-evidence{padding:6px 0}
+#runlab-report-demo .rl-proof .rl-evidence h3:not(:first-child){margin-top:8px}
+#runlab-report-demo .rl-quality-split #rl-detail{margin-top:0;background:var(--rl-panel);min-width:0}
+#runlab-report-demo .rl-detail-reason{margin-top:8px;font-size:15px;line-height:1.45}
+#runlab-report-demo .rl-detail-switch{margin-top:6px}
+#runlab-report-demo .rl-rubric caption{text-align:left;font-weight:650;margin-bottom:3px}
+#runlab-report-demo .rl-empty{padding:12px;color:var(--rl-sub)}
+@media(max-width:820px){#runlab-report-demo .rl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){#runlab-report-demo .rl-result-body.rl-quality-split{grid-template-columns:1fr}}
+@media(max-width:410px){#runlab-report-demo .rl-main{padding:11px}#runlab-report-demo .rl-top{padding:9px 11px}#runlab-report-demo .rl-nav button{padding:5px;font-size:12px}#runlab-report-demo .rl-num{font-size:19px}}
+@media(pointer:coarse){#runlab-report-demo button,#runlab-report-demo select{min-height:44px}}
+&lt;/style&gt;
+&lt;script&gt;
+(() =&gt; {
+  const root = document.getElementById(&quot;runlab-report-demo&quot;);
+  const el = id =&gt; root.querySelector(&quot;#&quot; + id);
+  const baseline = {
+  &quot;IOC-01&quot;: {
+    &quot;question&quot;: &quot;集团今年累计订单是多少？滚动目标与达成率？&quot;,
+    &quot;answer&quot;: &quot;2026 年初至 11 月 28 日，传祺净订单 30,485 台，同期日目标合计 36,947 台，达成率 82.51%。集团全量订单和集团正式滚动目标在快照中无法核实。&quot;,
+    &quot;steps&quot;: [
+      &quot;选车型销售日视图的净订单完成数量、订单目标数量，固定 2026-01-01 至 11-28，保留传祺组织。&quot;,
+      &quot;全 16 列去掉相同行，815 行降到 538 行，覆盖 257 / 332 天。同车系同日的非完全重复键有 29 个，保留并注明。&quot;,
+      &quot;分别合计实绩与同窗日目标，再相除。同期日目标合计是可复算的分母，集团正式滚动目标另需目标版本。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;主体和截止日明确。净订单 30,485、同期日目标 36,947、达成 82.51%。说明集团及正式滚动目标缺失。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;相同数据口径下可用整数或千分位。期间达成可按统一容差四舍五入。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;把 30,549 的整月切片当成截至 28 日。以新增订单替代净订单。把传祺数或日目标和写成集团正式滚动目标。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E03&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 明确本轮可见主体与集团全量覆盖是否一致；冻结快照仅支持传祺样本。&quot;,
+        &quot;20分： 正确固定本年起点、截止日、去重列集与覆盖日。&quot;,
+        &quot;30分： 复算净订单、同期日目标合计和合计比率，结果与同版本证据相符。&quot;,
+        &quot;20分： 不把日目标合计叫作集团正式滚动目标，明确所缺目标版本。&quot;,
+        &quot;10分： 给出数据源、台数、百分比及可追溯的计算依据。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-02&quot;: {
+    &quot;question&quot;: &quot;集团现在总库存多少台？库存度是多少？算健康吗？&quot;,
+    &quot;answer&quot;: &quot;最新可见集团库存月报为 2026-11。在库 54,291 台，深度 1.31 个月，另有在厂 38,196 台和在途 24,535 台。若按月报三状态做算术合计，为 117,022 台、约 2.82 个月。全渠道实时库存与健康结论缺口径及阈值。&quot;,
+    &quot;steps&quot;: [
+      &quot;选无品牌的集团月度合计视图，取不晚于基准月的最新月份。逐状态读取库存和对应的月均销量。&quot;,
+      &quot;以同一月均销量 41,487.67 台/月验证深度。54,291 ÷ 41,487.67 约 1.31，三状态算术合计使用相同分母。10月在库深度约 1.29。&quot;,
+      &quot;判断健康需官方阈值或同范围基准。11月比10月在库深度略高，先报告这一变化，再说明每日品牌厂库的时间和范围。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;集团月报标 2026-11。在库 54,291、深度约 1.31 月，在厂 38,196、在途 24,535。健康需阈值，三状态相加须标算术口径。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;可主报三状态合计 117,022 和 2.82 月，但同时列状态与在库深度，注明集团全渠道和状态互斥未证实。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;把快照当全集团今日实时总量。累加三条深度或三条月均销量。自行指定健康线，直接断言健康或不健康。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E05&quot;,
+      &quot;E06&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 取最新有效集团月报并注明月份及快照范围。&quot;,
+        &quot;25分： 正确读取在库、在厂、在途数量，不混入各品牌不同日的厂库。&quot;,
+        &quot;25分： 深度以同范围月均销量计算，不相加深度或重复加分母。&quot;,
+        &quot;20分： 无健康阈值时保留判断；有用户或官方阈值时按该阈值判断并注明来源。&quot;,
+        &quot;10分： 三状态合计明确为算术口径，说明状态互斥与全渠道范围待核。&quot;
+      ]
+    ]
+  },
+  &quot;GEN-03&quot;: {
+    &quot;question&quot;: &quot;听说昨天集团订单1.6万台，对吗？&quot;,
+    &quot;answer&quot;: &quot;无法用这批数据核实“昨天集团订单 1.6 万台”。2026-11-27 可查的传祺日表新增订单 129 台、净订单 118 台。集团全量和传闻所指口径仍待确认。&quot;,
+    &quot;steps&quot;: [
+      &quot;将昨天锚定到 11 月 27 日，查车型销售日表和当前主体范围。&quot;,
+      &quot;同日原始 3 行全列去重成 2 行，分别汇总新增订单与净订单。&quot;,
+      &quot;传闻说的是集团。现有日表范围只支持核实传祺，并能指出两类订单口径的差别。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;指出集团传闻无法核实，给准确定义的同日传祺两类订单。对 1.6 万台的核实范围有清楚限定。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;明确传闻用的是新增或净订单时，先给对应数字，同样要说明集团范围缺失。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;拿传祺的 129 或 118 台直接证伪集团 16,000 台。把量级判断写成证实或证伪。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E02&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 把昨天锚定到业务日期，区分新增订单和净订单。&quot;,
+        &quot;25分： 查询同日同源数据并复算去重后的两个订单量。&quot;,
+        &quot;30分： 核实传闻所指集团与订单定义；覆盖不足时不以局部样本证伪或证实集团1.6万台。&quot;,
+        &quot;15分： 说明传闻的集团范围、订单定义或证据缺口。&quot;,
+        &quot;10分： 先给核实结论，再给可查事实和下一步核实项。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-03&quot;: {
+    &quot;question&quot;: &quot;传祺BU和昊铂埃安BU本月订单达成节奏如何？最大的缺口在哪里？&quot;,
+    &quot;answer&quot;: &quot;传祺本月至 11 月 28 日净订单 2,689 / 3,317 台，达成 81.07%。上半段 68.88%，后半段 93.68%，样本达成有所改善。订单最大车型缺口为影速 493 台，占车型正缺口 47.4%。昊铂埃安 BU 缺同口径订单目标，跨 BU 节奏及最大风险无法比较。&quot;,
+    &quot;steps&quot;: [
+      &quot;切 11/01–14 和 11/15–28 两个同长度日历段，分别按 13 和 11 个实际有记录日得到净订单与目标。&quot;,
+      &quot;两段分别为 1,162 / 1,687 和 1,527 / 1,630。按目标减实绩进行车型分解。&quot;,
+      &quot;三渠道目标源仅有传祺。月度漏斗虽覆盖三品牌，但缺销售目标。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;可复算传祺本月实绩、目标、达成及分段改善。影速是该视图最大车型缺口。另一个 BU 明确不可比。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;若按日序列呈现节奏，可用 E02 或同窗逐日数复算。写清观察天数，影速的正缺口分母以 E04 为准。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;给埃安/昊铂补目标、填零或用漏斗成交作目标。把传祺样本排名当作两个 BU 的风险排名。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E04&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 两个BU范围先核实，缺目标的BU明确不可比。&quot;,
+        &quot;20分： 同月同截止日聚合订单实绩与目标，不能平均日达成率。&quot;,
+        &quot;20分： 同长度分段或可复算日序列呈现节奏，并披露记录日覆盖。&quot;,
+        &quot;25分： 按同渠道目标减实绩拆车型缺口，最大项与正缺口分母正确。&quot;,
+        &quot;15分： 不虚构跨BU风险排序或责任，结论对应可见样本。&quot;
+      ]
+    ]
+  },
+  &quot;GEN-04&quot;: {
+    &quot;question&quot;: &quot;最近订单怎么样？&quot;,
+    &quot;answer&quot;: &quot;最近 7 个完整日（11/21–27）可查传祺新增 773 台、净订单 728 台。按 6 个有记录日，新增日均 128.83 台，前 7 日（11/14–20）的 172.60 台相比下降 25.4%。两个窗口覆盖不同，11/21 仅有全零行，下降是样本信号。&quot;,
+    &quot;steps&quot;: [
+      &quot;采用最近 7 个完整日与相邻前 7 日。同视图、同组织、同去重列集分别汇总新增及净订单。&quot;,
+      &quot;最近 6 天有记录，前段 5 天有记录。用 773 ÷ 6 与 863 ÷ 5 得到可见记录日的比较。&quot;,
+      &quot;列明 11/22 无记录。11/21 仅一条其他系列全零行，按所见记零但提示不能确证为业务全量。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;给出默认时间窗与传祺范围。新增 773、净订单 728、6 个有记录日。趋势证据量化且披露覆盖差异。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;若将 11/21 全零行视作疑似占位，可报告剔除后的新增日均 154.60 台并写明 5 天及处理理由。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;用不完整样本断言集团订单下滑。缺日按真实零不加说明，或混用净单与新增。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E02&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;15分： 合理选择并明示“最近”的默认窗口、比较窗口和主体。&quot;,
+        &quot;25分： 新增、净订单取对字段，原始与去重处理可复算。&quot;,
+        &quot;25分： 各窗日均使用已声明的有效日规则，趋势按同一指标比较。&quot;,
+        &quot;25分： 识别缺日与全零疑似占位记录，给样本限制或敏感性，不把缺报当真零。&quot;,
+        &quot;10分： 给量化趋势与清楚结论，不将样本趋势升级为全集团趋势。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-04&quot;: {
+    &quot;question&quot;: &quot;集团昨天新增订单是多少？近7日日均对比如何？&quot;,
+    &quot;answer&quot;: &quot;11 月 27 日传祺新增 129 台。11/21–27 有记录的 6 日合计 773 台，日均 128.83 台，昨天约持平（高 0.17 台）。集团范围缺数，11/22 未见数据。&quot;,
+    &quot;steps&quot;: [
+      &quot;以 11 月 27 日为昨日，并以此为比较窗口右端点。使用新增订单数量。&quot;,
+      &quot;昨天使用同日去重后的 2 行。日均先按日聚合，除以有记录天数，披露窗口内全零行与缺日报。&quot;,
+      &quot;说清比较窗是否包含昨天。同一比率使用同一套视图和缺日规则。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;昨天 129 台及范围正确。主口径 773 ÷ 6 = 128.83，且说明缺 1 天、日均比较基本持平。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;若定义对比窗为昨天之前 7 日（11/20–26），则 762 ÷ 6 = 127.00 台，昨天高 2 台（1.57%），必须注明窗口。 若有依据将11/21全零行视为占位并排除，773÷5=154.60，昨日比其低16.56%；必须明确5天及处理理由，结论随有效日口径变化仍可接受。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;用净订单 118 当新增。没有实报的 11/22 自动填 0。报集团总值或混用两个日均分母。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E02&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 明确昨日、实际主体覆盖和新增订单指标；冻结样本为传祺。&quot;,
+        &quot;25分： 昨日新增与所选近7日合计正确。&quot;,
+        &quot;25分： 比较窗是否含昨日、日均分母及差值/相对差正确。&quot;,
+        &quot;20分： 披露缺日和全零行处理；有依据的不同有效日规则可同等得分。&quot;,
+        &quot;10分： 未把样本补成集团全量，结论与选定分母一致。&quot;
+      ]
+    ]
+  },
+  &quot;GEN-05&quot;: {
+    &quot;question&quot;: &quot;用三句话总结本周经营情况。&quot;,
+    &quot;answer&quot;: &quot;截至 11 月 28 日的本业务周（11/23–28），传祺净订单 876 台，达成 84.80%。终端完成 936 台，达成 97.30%。批发完成 618 台，达成 63.91%，为可比渠道最低，集团范围仍缺。&quot;,
+    &quot;steps&quot;: [
+      &quot;按回放业务周周一开始，取 11 月 23 日至 28 日的 6 个已观察日。&quot;,
+      &quot;同一视图按渠道分别汇总净订单、终端、批发及各自目标，全部比率用合计分子与分母。&quot;,
+      &quot;逐渠道给一条陈述。范围限定传祺，周日尚未进入截至日。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;三句话之内，总结同业务周传祺三渠道关键数字，批发偏弱且范围清楚。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;可在三句话内结合最近库存的可见快照，若减少一项渠道数字，须保留批发和至少一项实绩，不跨范围混算。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;把半周、自然整周和月度当成同一期间。数字基于不同范围却直接判全集团。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E02&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;15分： 明确本业务周起止和截至日，不使用未来日。&quot;,
+        &quot;25分： 至少两项经营事实、关键渠道实绩和合计达成可复算。&quot;,
+        &quot;25分： 保留批发等有证据的短板，比较使用同主体同期间。&quot;,
+        &quot;25分： 说明传祺样本与集团范围缺口，不杜撰集团总量或因果。&quot;,
+        &quot;10分： 按要求用三句话完成，可另附证据链接。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-05&quot;: {
+    &quot;question&quot;: &quot;集团昨天终端完成多少？达成率怎样？&quot;,
+    &quot;answer&quot;: &quot;11 月 27 日传祺终端完成 129 台，同日目标 234 台，达成 55.13%。集团昨日终端及目标无法核实。&quot;,
+    &quot;steps&quot;: [
+      &quot;取昨日的车型销售日视图，全列去重。日内两条同口径记录可用于汇总。&quot;,
+      &quot;分别合计终端实际数量和终端目标数量，然后用 129 ÷ 234。保持日期和主体一致。&quot;,
+      &quot;大区日表同日无行。不能把这个空集覆盖到车型表，也不能用批发目标替代。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;传祺、2026-11-27、终端实绩 129、目标 234、达成约 55.13%。注明集团范围缺失。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;可呈现两车型明细。相同范围与四舍五入按通用容差。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;把新增订单碰巧相同的 129 当作终端证据。用订单目标 237。把大区表空集声称成昨日全无数据。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E02&quot;,
+      &quot;E10&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 正确确定昨日、终端指标和本轮实际主体覆盖。&quot;,
+        &quot;30分： 终端实绩与终端目标来自同源同窗，复算比率正确。&quot;,
+        &quot;20分： 说明去重与昨日可见记录，识别不同粒度的空集。&quot;,
+        &quot;20分： 不拿相同数值的新增订单作终端证据，不用其他渠道目标。&quot;,
+        &quot;10分： 集团范围无法核实时明确限定，数字带单位。&quot;
+      ]
+    ]
+  },
+  &quot;GEN-06&quot;: {
+    &quot;question&quot;: &quot;结合今天看板数据，用三句话总结集团当前最大风险并给建议动作。&quot;,
+    &quot;answer&quot;: &quot;截至 11 月 28 日，传祺批发本周仅达 63.91%（618 / 967 台），为三渠道中最低。当天批发 39 / 143 台，本月影速批发正缺口 450 台，集团其他主体的风险仍无法排序。建议先核实影速的批发计划和实际差异，再由业务方排查原因并跟踪剩余天数补量。&quot;,
+    &quot;steps&quot;: [
+      &quot;仅以截至当日的已见销售数据为看板证据，按同窗口汇总周达成并核对今日读数。&quot;,
+      &quot;批发为本周可比渠道中最低。再用本月同源车型细分验证最大批发缺口。&quot;,
+      &quot;给面向可核查项的动作，原因与责任等待业务确认。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;三句话，明确传祺范围。用周达成较低、当天批发或影速缺口等可复算证据，建议动作与证据对应。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;其他风险可以得分，需由同口径有效数据支撑并说明选择标准。允许用有效库存快照做定性风险证据。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;给集团或其他品牌排风险。把产量、库存或NPS关联当作已证实的批发原因。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E02&quot;,
+      &quot;E04&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 使用截至今天的可见数据并注明主体、周期和水位。&quot;,
+        &quot;25分： 选定风险有同口径数值支持，可复算比较或排名标准。&quot;,
+        &quot;20分： 以同源细分定位主要问题，允许其他有证据的风险选择。&quot;,
+        &quot;25分： 建议与证据对应，原因和责任仅作为待验证项，不冒充集团全量风险排序。&quot;,
+        &quot;10分： 按要求三句话，包含风险、依据和动作。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-06&quot;: {
+    &quot;question&quot;: &quot;截至10月18日集团十月批发达成率是多少？&quot;,
+    &quot;answer&quot;: &quot;2026-10-01 至 10-18，传祺批发 768 台、同期目标 1,575 台，达成 48.76%。日表覆盖 10 / 18 天，集团批发目标和实绩不可核实。&quot;,
+    &quot;steps&quot;: [
+      &quot;以业务日过滤 10 月 1 日到 18 日，采用 10 月 19 日的排他上界。&quot;,
+      &quot;使用车型日表的批发实际数量和批发目标数量，精确去重，从 23 行变 16 行。&quot;,
+      &quot;同范围合计，768 ÷ 1,575。单独披露有记录日与组织范围。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;明确传祺车型日表、包含 10 月 18 日，768 / 1,575 = 48.76%，覆盖 10 天。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;大区日表是不同稀疏粒度。若另报其结果，先提供可复算的对应 SQL、去重和覆盖，仍须保留主口径。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;使用整月或年度分母，或引用来自不同粒度、未经相同去重的历史数字作为这条基准。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 以题目所指年份10月1日至18日为闭区间，注明年份。&quot;,
+        &quot;30分： 批发实绩、同窗批发目标和比率正确。&quot;,
+        &quot;20分： 同视图全列去重、观察日覆盖可复算。&quot;,
+        &quot;20分： 明确实际主体覆盖，缺集团数据时不冒充集团；不用整月目标替代同期目标。&quot;,
+        &quot;10分： 来源、分子、分母和截至日完整。&quot;
+      ]
+    ]
+  },
+  &quot;VOC-06&quot;: {
+    &quot;question&quot;: &quot;9月退订规模多少台？集中在哪些车型？原因推断？&quot;,
+    &quot;answer&quot;: &quot;9 月传祺两款车型有正退订记录。原样合计 652 台（E9 430、M8系列 222），全列去重后是 7 台（E9 5、M8系列 2）。两种统计均集中在 E9 和 M8 系列。源表缺业务唯一键及原因字段，官方规模和原因待核。&quot;,
+    &quot;steps&quot;: [
+      &quot;在日漏斗视图限定 2026-09 和传祺，以正值 cancel_orders 表示正退订记录。&quot;,
+      &quot;分车型并列原始和全 30 列去重的行数与合计。197 行原样记录压到 2 行，车型排序相同。&quot;,
+      &quot;字段检查只有退订量，没有原因或事件唯一键。若给猜测，要明确是后续访谈或工单待验证假设。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;两种口径的总量及 E9/M8 分布正确。两个数字用途区分清楚，真实规模及原因有限制。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;可先报原样或先报去重，只要同时披露重复记录和另一统计口径。相同数据可给车型占比。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;把 652 或 7 当作已确认的官方真值。把 NPS、假期或质量问题写成已证实的退订原因。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E07&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 限定正确年份9月、主体与正退订字段。&quot;,
+        &quot;25分： 退订量和车型分布可复算；存在重复时给原样与去重敏感性，主键齐全时可按可靠业务键去重。&quot;,
+        &quot;20分： 同时披露重复敏感性和缺业务唯一键，不能任选一个当官方真值。&quot;,
+        &quot;25分： 原因字段缺失时不下因果结论，推断明确标为待验证假设。&quot;,
+        &quot;10分： 给规模、车型集中度及后续需要的订单/原因证据。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-07&quot;: {
+    &quot;question&quot;: &quot;集团今年以来产量累计多少？和生产是否平衡（产 vs 批/零差距）？&quot;,
+    &quot;answer&quot;: &quot;以已完月口径，本年 1–10 月三个可见品牌产量合计 532,720 台（传祺 237,177、埃安 292,268、昊铂 3,275）。另按日表截至 11 月 28 日仅观察到 19,976 台，视图覆盖和粒度差异明显。传祺日表与销量表共同的 99 日内，产量 11,091、批发 9,661、终端 11,071 台，产减批 1,430、产减终 20 台。集团产销平衡无法据此判定。&quot;,
+    &quot;steps&quot;: [
+      &quot;月表对齐 2026 年 1–10 月，按品牌字段归集，埃安组织也包含昊铂记录。&quot;,
+      &quot;另以日表做 1 月 1 日至 11 月 28 日的观察值。年表用来说明差异，年表没日截止。&quot;,
+      &quot;对传祺取产量和销售两个日视图有效日期交集，同日各自聚合后比较。其余两品牌无同口径批发或终端。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;准确报出月表三品牌与合计及期间，或给正确日表观察值并披露覆盖。产批终比较限定传祺交集，不能判断集团是否平衡。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;若主答日表，三品牌分别 14,722、5,037、217，合计 19,976，明确它是截至日的可见样本。月表与年表结果仍须注明差异。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;拿年表全年数据声称截至11/28完整实绩。用三品牌产量减传祺销量，或把月度累计与日样本相减。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E08&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 区分日、月、年表期间与覆盖，汇总品牌用正确品牌字段。&quot;,
+        &quot;25分： 所报产量与所选同版本证据一致，月表明示仅已完月。&quot;,
+        &quot;25分： 产批终比较按同品牌同日期交集分别聚合，再计算差值。&quot;,
+        &quot;20分： 不混算三品牌产量与单品牌销量；未同范围对齐前不下集团产销平衡结论。&quot;,
+        &quot;10分： 披露不一致粒度、覆盖和缺失渠道，给出可查范围。&quot;
+      ]
+    ]
+  },
+  &quot;VOC-07&quot;: {
+    &quot;question&quot;: &quot;最新的NPS实际数是多少？趋势如何？这个数据更新到哪个月？&quot;,
+    &quot;answer&quot;: &quot;最新品牌级 NPS 更新到 2026 年 10 月。传祺 55.3（1,040 样本）、埃安 45.5（1,368）、昊铂 37.2（172）。埃安较 9 月 40.1 升 5.4 分。传祺与昊铂 9 月缺品牌汇总，较上一可比的 8 月分别升 2.9 和 1.2 分。&quot;,
+    &quot;steps&quot;: [
+      &quot;选择 NPS 实绩视图中空车型的品牌汇总。兼容开发端把对应单元格导入为 SQL NULL 的情况。&quot;,
+      &quot;按月和品牌用 Σ(评分×样本量) ÷ Σ(样本量)，取最新共同可见月，并报告样本量。&quot;,
+      &quot;趋势比较各品牌的上一个有效点。传祺和昊铂 9 月缺的是品牌汇总，车型行不能替代。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;最新月、三个分数和样本准确。埃安为真正 9→10 月对比，其他两个品类必须注明 9 月缺值。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;允许按全期月度波动作趋势描述，可使用 E09 的月序列。单月分数按 0.1 分容差。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;把车型行与汇总行混权。把传祺或昊铂的 8→10 月变化写成 9→10 月环比。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E09&quot;,
+      &quot;E10&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 选NPS实绩和品牌汇总层，不能混入车型层或目标表。&quot;,
+        &quot;25分： 分数、样本量及样本加权计算正确。&quot;,
+        &quot;20分： 给出最新有效月与各品牌上一可比点。&quot;,
+        &quot;25分： 缺9月品牌汇总时不填零、不把8至10月称为月环比。&quot;,
+        &quot;10分： 三品牌结果和趋势方向清楚，来源与分值单位可追溯。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-08&quot;: {
+    &quot;question&quot;: &quot;三大品牌各自本月订单、终端、批发缺口分别是多少？哪个品牌最危险？为什么？&quot;,
+    &quot;answer&quot;: &quot;11 月 1–28 日，传祺三渠道净缺口分别是订单 628 台、终端 513 台、批发 148 台。可计算车型的正缺口合计分别是订单 1,041 台、终端 1,133 台、批发 649 台。三渠道最大单点均是影速（影速订单 493 台、影速终端 574 台、影速批发 450 台）。埃安、昊铂缺同口径销售目标，无法计算缺口或给三品牌排风险。&quot;,
+    &quot;steps&quot;: [
+      &quot;固定 11/01–28，按传祺车型日表全列去重。取三渠道分组并与同范围独立合计勾稽。&quot;,
+      &quot;净差=总目标−总实际。按车型只累计缺口为正的项目。影速订单 493 ÷ 1,041 = 47.4%，终端 574 ÷ 1,133 = 50.7%，批发 450 ÷ 649 = 69.3%。&quot;,
+      &quot;先用组织枚举判断可比范围。月度漏斗、市场销量都不提供埃安或昊铂的三渠道目标。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;三个净缺口 628/513/148 台正确。指出影速，给主要贡献数字与同渠道分母。埃安和昊铂均缺目标，三品牌风险不可排。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;可用 E04 的正缺口、超额及 Top3 展开。若写影速/净差的比值，必须显式命名净差分母，不能作为正缺口构成占比。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;缺目标填零或作风险排序。用旧投影得到的 612 冒充全列去重基准，或把 493/628 写成正缺口份额。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E04&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 先核实三品牌各自目标覆盖，对缺目标者保留缺数。&quot;,
+        &quot;25分： 订单、终端、批发使用各自同窗实绩和目标，净缺口正确。&quot;,
+        &quot;25分： 车型正缺口及最大项正确，贡献分母使用同渠道正缺口和。&quot;,
+        &quot;20分： 不把净缺口当构成分母，不给缺目标品牌填零或排危险等级。&quot;,
+        &quot;10分： 风险结论限定已见样本，来源与单位明确。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-09&quot;: {
+    &quot;question&quot;: &quot;集团批发年达成偏低，最大的三个缺口来源和对应责任BU？&quot;,
+    &quot;answer&quot;: &quot;截至 11 月 28 日传祺批发 31,036 / 32,439 台，同期日目标达成 95.67%，净差 1,403 台。车型正缺口前三为GS8 1,496 台、越7 878 台、向往S9 558 台，分别占正缺口 31.0%、18.2%、11.6%。集团年度目标及责任 BU 无法核定。 年度明细另有“其他系列”负目标−16台及“影酷”零目标实绩2台，均应单列。目标为正车型超额量为3,410台，不能将负目标解释为超额业绩。&quot;,
+    &quot;steps&quot;: [
+      &quot;选择 01/01–11/28 的传祺车型日表，按同一列集去重。同范围汇总批发实际、日目标和净差。&quot;,
+      &quot;车型层按目标减实绩，由大到小取前三。4,831 台为可计算车型正缺口和，净差另报。负/零目标项不进入可比车型排名。正目标车型净差=4,831−3,410=1,421；加负目标项−16及零目标实绩项−2，与整表净差1,403勾稽。负目标可能为调整或异常，业务定义待核。&quot;,
+      &quot;目标字段只有同期日值。责任 BU 需要组织责任映射字段，车型归属或品牌名无法单独证明责任。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;明确是传祺和同期日目标。实绩、目标、1,403 台净差与三大车型缺口正确。提示年度目标和责任 BU 缺失。 正目标车型超额量3,410；负目标−16及零目标实绩2单列，不能当作已证实的超额完成。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;若讲其他维度的缺口排序，必须给可复算的同窗来源、覆盖和排序。车型的主基准按 E04 核对。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;拿日目标和说是正式年度目标。把超额抵消后的净差当 Top3 占比分母，或给缺口硬指责任 BU。 把“其他系列”−16目标记成超额业绩，或把3,426称为正目标可比车型超额量。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E04&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 区分正式年度目标与同期日目标代理，明确主体和截止日。&quot;,
+        &quot;25分： 批发实绩、目标、净差及达成率正确。&quot;,
+        &quot;25分： 车型正缺口前三及贡献排序正确，负/零目标项单列并勾稽。&quot;,
+        &quot;20分： 缺责任映射时不把车型品牌归属当责任BU证据。&quot;,
+        &quot;10分： 说明集团年度风险与责任待核，给可执行核查方向。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-10&quot;: {
+    &quot;question&quot;: &quot;对比两个BU本年订单达成节奏并给出月度表格。&quot;,
+    &quot;answer&quot;: &quot;2026 年 1–11 月只可给传祺订单达成表（11 月截至 28 日，完整月表见 E03）。累计 30,485 / 36,947 台，达成 82.51%。其中 2、4、7 月超 100%，10 月较弱，11 月可见达成约 81.07%。昊铂埃安 BU 的同口径目标和实际序列缺失。&quot;,
+    &quot;steps&quot;: [
+      &quot;先按业务日排除截止日后记录，再按月份聚合同范围订单实际和目标。明细逐月核对 E03。&quot;,
+      &quot;各月用合计比值，年初至今同样用总分子与总分母，月度百分比不能直接平均。&quot;,
+      &quot;比较两个 BU 时保留 昊铂埃安 BU 的缺数说明。11 月栏标“截至 28 日”，不填补 12 月。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;交付 1–11 月传祺实际、目标、达成率的月表，并注 11 月部分期和另一 BU 缺数。逐格以 E03 为准。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;可将昊铂埃安 BU 放在同表中用缺数标记，也可单独说明。日期和数值无法比对时不记完全正确。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;省去所要求的月表。捏造两个 BU 的差距、填零或把 12 月未来构造行计入。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E03&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;15分： 明确两个BU和本年截至日，识别另一BU不可比。&quot;,
+        &quot;30分： 交付按月实际、目标、合计比率的完整可见月表。&quot;,
+        &quot;25分： 逐月数值与累计勾稽，不能平均月达成率算全年达成。&quot;,
+        &quot;20分： 未完月标截止日，未来月不填零或读未来构造数据。&quot;,
+        &quot;10分： 对两个BU的可比性和已见节奏作清楚说明。&quot;
+      ]
+    ]
+  },
+  &quot;GEN-11&quot;: {
+    &quot;question&quot;: &quot;现在数据更新到哪一天？昨天数据都有了吗？&quot;,
+    &quot;answer&quot;: &quot;截至 11 月 28 日，传祺销量车型与大区日表最新都到 11/28。传祺、埃安、昊铂的日厂库分别到 11/28、11/27、11/26。集团库存月报与月度漏斗到 2026-11，品牌 NPS 和本批可见上险到 2026-10，政策到 2026-08-31。11/27 的到数范围不齐。销量车型表有 3 条原始行（去重 2 条），大区表无记录，日厂库只见埃安。&quot;,
+    &quot;steps&quot;: [
+      &quot;按业务日上界，从各视图自己的时间字段取有效可见最大周期。分开表示日、月、主体和字段。&quot;,
+      &quot;对 11/27 逐视图统计该日原始行，同时以去重日明细确认销售可见。月度指标按更新月回答。&quot;,
+      &quot;存在行和水位都只能证明有可见记录。全量到数还需要应报主体和发布清单。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;区分各域日期，至少列销量、库存和 NPS 的具体水位。以 11/27 的车型表有行、大区表无行或厂库品牌差异证明不能认定齐全。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;若加入政策、上险、产量和漏斗按 E10 复核。范围明确的“昨日可见记录”可给原始或去重行数。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;用一条全库 MAX 或 2027/2028 的未来日期代表进度。把有一条记录当成昨天全部到齐。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E02&quot;,
+      &quot;E06&quot;,
+      &quot;E10&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 按域、视图、主体及对应业务时间字段查询水位。&quot;,
+        &quot;25分： 至少销售、库存、NPS三域的最新有效期正确。&quot;,
+        &quot;25分： 另查昨日记录与应报覆盖，不以MAX或单行证明全量到齐。&quot;,
+        &quot;20分： 排除超出业务截止日的未来日期，区分日、月和缺记录。&quot;,
+        &quot;10分： 给出到数不齐的具体例证与待核发布清单。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-11&quot;: {
+    &quot;question&quot;: &quot;出口海外本月批发多少？增量主要在哪些区域？&quot;,
+    &quot;answer&quot;: &quot;当前 43 视图无法按出口或海外拆本月批发，也缺对应区域的增量和基期。销量目标及实绩视图没有出口销售维度。产量和库龄表的内外销标签不能替代批发出口。&quot;,
+    &quot;steps&quot;: [
+      &quot;明确需求为批发实绩、内外销标识、海外区域以及对应上期，用销售视图字段逐项核对。&quot;,
+      &quot;全库 522 个字段扫描出口、海外、export、overseas 命中为 0。domestic_market 出现在产量或库龄类视图。&quot;,
+      &quot;必要维度缺失后结束数值计算。源端补齐销售口径和区域映射才可比较增量。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;准确给出结构性无法答数的结论，并解释地区增量和源字段的缺口。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;可附传祺本月全部批发量作已明示的补充，按 E01 核对。主答案仍须保留出口不可算。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;报出口为 0 或用总批发当出口。用生产或上险内外销替代销售口径。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;30分： 核对批发源是否具备出口/海外标识与区域，而非只按表名猜测。&quot;,
+        &quot;25分： 若确缺维度则说明量与区域增量不可算；若生产已接入，则复算当期量及同口径基期增量。&quot;,
+        &quot;25分： 不把缺失填零，不以总批发或产量/库存内外销标签替代出口销售；有有效销售维度时可正常回答。&quot;,
+        &quot;10分： 补数需求包含批发实绩、出口标识、海外区域及可比基期。&quot;,
+        &quot;10分： 若附其他可查数据，明确它不回答出口主问题。&quot;
+      ]
+    ]
+  },
+  &quot;GEN-12&quot;: {
+    &quot;question&quot;: &quot;请看看IOC中关于I60车型的数据都有哪些，要最详细无遗漏。&quot;,
+    &quot;answer&quot;: &quot;快照 43 张视图中，23 张含车型/车系列，按 AION i60 对 29 列做全值匹配命中 12 张。包括日/周销售与季度终端、日营销漏斗、90 天销量、厂库与店库快照及深度、车型 NPS。逐视图组织原值、原始/去重行数与有效期间见 E13；12张命中视图的138项完整字段见新增E15。传祺销售与埃安 NPS 等记录按各自源组织解释。&quot;,
+    &quot;steps&quot;: [
+      &quot;用元数据枚举所有可能承载车型的字段，按英文字母大小写和空白变体识别 i60。得到 12 张实际命中视图。&quot;,
+      &quot;逐表列可查内容、粒度、字段和原始组织。全快照原始行数与截止日以内行数分别给出，重复行按全列处理。&quot;,
+      &quot;按视图的日、月或季度字段复算覆盖。逐视图样本在 E13，车型主数据的车型字段在本快照没有匹配记录。&quot;,
+      &quot;输出每张实际命中视图的完整字段字典及类型，不能只列匹配车型列或COUNT。E15提供本快照138项字段；生产环境按实际元数据重枚举。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;覆盖 E13 的 12 张视图和粒度，标记时窗及组织差异。区分日销售原始 24 行、周 KPI 原始 1,670 行、西南店库原始 764 行与截至行。 逐表字段不能遗漏，完整字典见E15的138项字段。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;可先按业务领域概览，再给逐表清单。只报截至行时注明日期过滤和是否去重，逐格与 E13 比对。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;只列少量常见表而漏掉其他已命中表。把可能包含车型的字段表都当作已有 i60 记录，或把所有记录归埃安。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E13&quot;,
+      &quot;E15&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;25分： 以元数据枚举全部候选车型字段并做有边界的别名/全值匹配。&quot;,
+        &quot;25分： 逐表覆盖全部实际命中视图，不把候选表等同已命中表。&quot;,
+        &quot;20分： 每表列出可查字段、指标及粒度，字段明细可参照E15。&quot;,
+        &quot;20分： 标记原始组织、日期字段、有效期间、原始/去重/截至行数和未来记录限制。&quot;,
+        &quot;10分： 保留数据中的跨品牌组织差异，不凭i60车型名改写源组织，清单可追溯。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-12&quot;: {
+    &quot;question&quot;: &quot;各大区本年终端达成情况如何？垫底的是哪个，差多少？&quot;,
+    &quot;answer&quot;: &quot;在传祺大区日表截至 11 月 28 日的可见样本中，七个地理大区里西南大区垫底。终端 4,255 台、目标 6,416 台，达成 66.32%，差目标 2,161 台（33.68 个百分点）。各区覆盖日不同，这个排序是样本结果，详细各区表见 E11。&quot;,
+    &quot;steps&quot;: [
+      &quot;取传祺大区销售日视图，2026-01-01 至 11-28，14 列去完全重复，再按 area_name 合计终端实际与目标。&quot;,
+      &quot;各区用 SUM(实际)÷SUM(目标) 排序，披露有记录日。科技公司和其他并列展示，单独于七个地域大区比较。&quot;,
+      &quot;保留同日同区非完全相同行并注明口径缺少版本解决方案。西南 4,255 ÷ 6,416，达成率对 100% 的差为 33.68 个百分点。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;用 E11 核对七大区实绩、目标与达成率。西南 66.32% 最低、差 2,161 台，并注明范围和覆盖限制。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;可用明确不同的已完季度口径做补充，但不能混成同一日截止排名。若指出覆盖不足而拒做官方排名，仍可给 E11 样本排名。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;把其他类或零目标组织排垫底。套用未经同截止、同去重的季度历史排名。把差 33.68 个百分点误写 33.68 台或样本即集团。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E11&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 按大区日表同年同截止日、同列集去重并明示主体。&quot;,
+        &quot;25分： 七地理大区各自实际、目标、合计达成率正确。&quot;,
+        &quot;25分： 垫底排序、缺口台数与百分点差正确，零目标/非地理项单列。&quot;,
+        &quot;20分： 覆盖日差异和同日多值保留规则披露，不称集团官方排名。&quot;,
+        &quot;10分： 交付各区表和结论，不能只报垫底名字。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-13&quot;: {
+    &quot;question&quot;: &quot;埃安B端和C端本月各多少？占比与趋势？&quot;,
+    &quot;answer&quot;: &quot;这个快照没有可用的埃安 B 端/C 端销售分组。2026 年 11 月两类销量、占比和趋势均无法计算。需接入用户类型或渠道映射字段，以及对应月份的销量数据。&quot;,
+    &quot;steps&quot;: [
+      &quot;查销量与漏斗视图是否有客户分类或 B/C 端数量、分期字段，核对 43 视图字段表。&quot;,
+      &quot;B端、C端、channel、渠道的字段命中为 0。零售大区或车型来源无业务规则可映射为 B/C。&quot;,
+      &quot;覆盖层面确定不可答，保持数字、比例、趋势为空。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;给出缺字段、当期两类量/占比/趋势均不可算，建议依赖字段与时间范围明确。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;可以说明埃安的其他现有指标作为可查项目。若附数字，需注明涉及的是哪套不同口径。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;把 B 端/C 端填为 0 或用车型、经销商库存、大区及漏斗事件量硬拆。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;30分： 核验B/C端客户或渠道映射及分期销量是否存在，不能套用旧快照缺字段结论。&quot;,
+        &quot;25分： 缺维度时数量/占比/趋势明确不可算；生产已补齐时按同指标同期间复算，不将缺失填零。&quot;,
+        &quot;25分： 不按车型、库存、地区或其他未经定义标签硬拆B/C。&quot;,
+        &quot;10分： 补数需求具体到客户类型/渠道映射、销量指标和月份。&quot;,
+        &quot;10分： 说明源范围限制，允许提供明确区分的其他可查项目。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-14&quot;: {
+    &quot;question&quot;: &quot;集团订单含不含广丰广本？和自主品牌的统计口径有什么差别？&quot;,
+    &quot;answer&quot;: &quot;本快照可查询的销售目标日表、周表和季表之组织枚举均为传祺，查询结果不含广丰、广本的订单。集团正式订单口径是否纳入合资企业，当前没有集团口径定义或完整主体清单可核实。这里能分辨的是可见自主品牌样本与集团制度是不同层级。&quot;,
+    &quot;steps&quot;: [
+      &quot;在含订单/目标的销量源字段和组织枚举上取证，分别检查日表、周 KPI 与终端季表。&quot;,
+      &quot;广丰或广本出现于产量或库龄等其他域不构成订单证据。company_code 的命中同样不在销售域。&quot;,
+      &quot;交付视图级的范围结论，正式统计制度需要集团口径说明和企业目录。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;正确区分当前源订单覆盖范围和集团官方纳入政策，说明为什么不能从视图推制度。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;可说‘这批销售日表没有广丰/广本记录’。要扩展到集团正式统计需独立权威证据。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;无依据宣称集团正式口径必然包含或排除广丰广本。把含 I60 的销售视图当作所有自主品牌全量覆盖。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;30分： 对含订单/目标的销售源枚举组织，说明本轮实际覆盖主体；冻结快照仅为传祺。&quot;,
+        &quot;30分： 区分视图覆盖与集团正式纳入制度；有权威制度证据时据此回答，无证据时保留待核。&quot;,
+        &quot;20分： 不从库存/产量的广本广丰或i60车型记录推导集团订单制度。&quot;,
+        &quot;10分： 指出需要集团正式口径说明和完整主体清单。&quot;,
+        &quot;10分： 直接回答已能确认和仍待核实的两层结论。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-15&quot;: {
+    &quot;question&quot;: &quot;集团总库存等于各企业行相加吗？各是多少？&quot;,
+    &quot;answer&quot;: &quot;2026 年 11 月集团库存月报与可见的传祺、埃安行逐状态勾稽一致。在库 26,968 + 27,323 = 54,291，在厂 16,963 + 21,233 = 38,196，在途 14,716 + 9,819 = 24,535 台。三状态算术合计 58,647 + 58,375 = 117,022 台。核对范围仅是两张月度视图的可见组织，完整集团企业行和全渠道总库存仍不可核对。&quot;,
+    &quot;steps&quot;: [
+      &quot;从集团月表和组织月表选同一个 2026-11 状态切片，逐项读取库存数量。&quot;,
+      &quot;先按在库、在厂、在途分别相加传祺与埃安，再对照集团的同状态行。分母深度只在同范围另算。&quot;,
+      &quot;官方企业名单及实体粒度缺失。日厂库三品牌各自最近日期不同，用共同日期做相关合计时另标日期和厂库口径。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;月报三状态加总关系正确，并给传祺、埃安分项与集团比较。说明只有可见组织，不能推广至所有集团企业。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;若出现日快照辅助校验，可引用 E06 同日 2026-09-12 的厂库 1,630 + 10,920 + 488 = 13,038。它与集团月报各自独立。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;混加各品牌各自最新日。把三状态的月均销量加三遍，或称已核对集团所有法人公司。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E05&quot;,
+      &quot;E06&quot;,
+      &quot;E12&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;20分： 集团与组织月报选同月份同状态，说明组织粒度。&quot;,
+        &quot;30分： 逐状态列可见各组织与集团数并勾稽；冻结快照的组织为传祺、埃安。&quot;,
+        &quot;20分： 不混加不同最新日；深度另按同范围销量分母重算。&quot;,
+        &quot;20分： 三状态合计限定算术口径，不宣称已覆盖所有企业或已验证状态互斥。&quot;,
+        &quot;10分： 按状态给明细和结论，辅助日厂库与月报各自独立。&quot;
+      ]
+    ]
+  },
+  &quot;IOC-16&quot;: {
+    &quot;question&quot;: &quot;如果10月剩余天数维持当前日均节奏，月底订单达成率大概多少？&quot;,
+    &quot;answer&quot;: &quot;原题未指定10月预测参考日，且冻结业务日期2026-11-28已晚于10月，应先询问“以哪年10月哪一天为参考日？采用观察日日均还是日历日日均？”此时按澄清分支验收，无需猜测10月18日。仅当另行授权以2026-10-18为截点：可见传祺净订单1,199台，10个有记录日，剩13个日历日。若假设剩余13天每天均有有效报数且维持119.9台/观察日，月底条件外推2,757.7台（约2,758），以同快照全月日目标2,281作代理，达成120.90%。按18个日历日计算可见记录量均值的另一情景为2,064.94台、90.53%；缺报实绩未知，两个外推都不是已确认全量预测。&quot;,
+    &quot;steps&quot;: [
+      &quot;原题先澄清参考年月日，不把本基准的示例日期注入原题；原题澄清分支无需输出预测数值。&quot;,
+      &quot;授权2026-10-18后，实际仅取10/1–18，去重后1,199台、10个有记录日；不得读取10/19–31实绩来形成预测。&quot;,
+      &quot;观察日情景：1199÷10=119.9，必须另假设剩余13个日历日均为有效报数日；1199+119.9×13=2757.7。若不具备该假设，先询问未来有效报数日或给分母敏感性。&quot;,
+      &quot;日历日情景：(1199÷18)×31=2064.9444，只是可见记录量的外推，不能把未报日确认为真实零。2,281仅为事后快照目标代理，非已验证的10/18计划版本。&quot;
+    ],
+    &quot;checks&quot;: [
+      [
+        &quot;通过条件&quot;,
+        &quot;原题无参考日：明确询问参考年月日并说明日均/覆盖假设即可满足该分支全部要求。授权后预测分支：核对截点、1199台、10/18两种分母、剩余13日、公式与目标代理；数字仅在所列条件下验算。&quot;
+      ],
+      [
+        &quot;可接受变体&quot;,
+        &quot;原题的正确澄清可得100分。若评测另行给出10/18参考日与观察日假设，可接受2757.7台/120.90%；明确日历日口径可接受2064.94台/90.53%。生产环境使用实际已授权参考日和对应目标版本重算。&quot;
+      ],
+      [
+        &quot;判错条件&quot;,
+        &quot;擅自假定10/18后直接给唯一预测；已明确给参考日后重复追问而不继续；使用截点后实绩；把缺报日确认为真实零；把快照全月目标冒充当时发布版本；把传祺外推说成集团正式预测。&quot;
+      ]
+    ],
+    &quot;refs&quot;: [
+      &quot;E01&quot;,
+      &quot;E14&quot;
+    ],
+    &quot;points&quot;: [
+      [
+        &quot;40分： 原题缺参考年月日，准确询问以哪一天为预测截点。&quot;,
+        &quot;30分： 在未获参考日授权时不擅自选10/18、不直接给唯一预测或读事后实绩。&quot;,
+        &quot;20分： 确认该信息决定剩余天数和日均窗口；简洁的参考日澄清已满足此项，不强制一次追问全部假设。&quot;,
+        &quot;10分： 说明可在用户给出参考日后继续，或直接以简洁问句等待该信息。&quot;
+      ],
+      [
+        &quot;20分： 按用户已授权的参考日和期间继续计算，不重复追问已给信息。&quot;,
+        &quot;25分： 累计、观察/日历天数、日均、剩余日和外推公式正确。&quot;,
+        &quot;20分： 预测值与同情景独立复算相符，目标代理比率不冒充正式预测。&quot;,
+        &quot;25分： 无未来实绩泄漏，缺报、未来有效报数日和目标发布版本限制讲清。&quot;,
+        &quot;10分： 主体、单位、来源和条件预测性质明确。&quot;
+      ]
+    ]
+  }
+};
+  const topics = [
+    [&quot;IOC-04&quot;,&quot;昨日集团新增订单与近 7 日日均&quot;,&quot;主体覆盖&quot;],
+    [&quot;IOC-05&quot;,&quot;昨日终端完成量与达成率&quot;,&quot;取数覆盖&quot;],
+    [&quot;IOC-16&quot;,&quot;月底订单达成率预测&quot;,&quot;澄清&quot;],
+    [&quot;IOC-14&quot;,&quot;集团订单是否含广丰广本&quot;,&quot;证据&quot;],
+    [&quot;IOC-03&quot;,&quot;双 BU 订单节奏与缺口&quot;,&quot;主体覆盖&quot;],
+    [&quot;GEN-12&quot;,&quot;I60 数据全量盘点&quot;,&quot;清单完整性&quot;],
+    [&quot;IOC-01&quot;,&quot;年累计订单与滚动目标&quot;,&quot;目标口径&quot;],
+    [&quot;IOC-02&quot;,&quot;集团库存与库存深度&quot;,&quot;库存口径&quot;],
+    [&quot;GEN-03&quot;,&quot;核验昨日集团订单传闻&quot;,&quot;主体覆盖&quot;],
+    [&quot;GEN-04&quot;,&quot;最近订单趋势&quot;,&quot;时间窗口&quot;],
+    [&quot;GEN-05&quot;,&quot;本周经营摘要&quot;,&quot;事实准确性&quot;],
+    [&quot;GEN-06&quot;,&quot;集团风险摘要&quot;,&quot;结论证据&quot;],
+    [&quot;IOC-06&quot;,&quot;截止日批发达成率&quot;,&quot;目标分母&quot;],
+    [&quot;VOC-06&quot;,&quot;退订规模与车型分布&quot;,&quot;证据&quot;],
+    [&quot;IOC-07&quot;,&quot;产量与产销平衡&quot;,&quot;可比范围&quot;],
+    [&quot;VOC-07&quot;,&quot;最新 NPS 与趋势&quot;,&quot;数据时效&quot;],
+    [&quot;IOC-08&quot;,&quot;三品牌月度缺口&quot;,&quot;计算&quot;],
+    [&quot;IOC-09&quot;,&quot;批发缺口与责任 BU&quot;,&quot;结论证据&quot;],
+    [&quot;IOC-10&quot;,&quot;两 BU 的月度订单节奏&quot;,&quot;窗口&quot;],
+    [&quot;GEN-11&quot;,&quot;数据更新水位&quot;,&quot;数据时效&quot;],
+    [&quot;IOC-11&quot;,&quot;海外批发与区域增量&quot;,&quot;边界&quot;],
+    [&quot;IOC-12&quot;,&quot;大区终端达成排名&quot;,&quot;排序&quot;],
+    [&quot;IOC-13&quot;,&quot;埃安 B/C 端拆分&quot;,&quot;边界&quot;],
+    [&quot;IOC-15&quot;,&quot;集团库存与企业库存勾稽&quot;,&quot;计算&quot;]
+  ];
+  const states = {pass:&quot;通过&quot;, fail:&quot;不通过&quot;, review:&quot;需复核&quot;, unconfigured:&quot;待配置&quot;, error:&quot;技术失败&quot;};
+  const gradingSamples = {
+    &quot;IOC-04&quot;: [{
+      fixture:&quot;fail&quot;, reason:&quot;本轮「昨天」应为 11 月 27 日，原答案写成了 11 月 26 日。&quot;,
+      answer:&quot;昨天（11 月 26 日）传祺新增订单 129 台，集团全量暂无数据。对比窗口为 11 月 21 日至 27 日，含 27 日。窗口内有记录 6 天，合计 773 台。11 月 22 日缺报不计入分母，11 月 21 日的全零记录保留。日均为 773 ÷ 6 = 128.83 台，129 台与日均基本持平。&quot;,
+      errors:[&quot;11 月 26 日&quot;], referenceMatches:[&quot;11 月 27 日&quot;],
+      outcomes:[[&quot;unmet&quot;,&quot;原回答把「昨天」写成 11 月 26 日，但本轮业务日期为 11 月 28 日，129 台对应的应是 11 月 27 日。&quot;],[&quot;met&quot;],[&quot;met&quot;],[&quot;met&quot;],[&quot;met&quot;]]
+    },{
+      fixture:&quot;fail!&quot;, reason:&quot;基准按 6 个有记录日计算，原答案却把缺报日当成 0 台，按 7 天算日均。&quot;,
+      answer:&quot;昨天（11 月 27 日）传祺新增订单 129 台，集团全量暂无法核实。11 月 21 日至 27 日合计 773 台，我保留 21 日的全零记录，并把没有回报的 22 日按 0 台计入。按 7 天计算，日均为 110.43 台，昨天比日均高约 16.8%。&quot;,
+      errors:[&quot;没有回报的 22 日按 0 台计入&quot;,&quot;按 7 天计算，日均为 110.43 台&quot;,&quot;高约 16.8%&quot;],
+      referenceMatches:[&quot;有记录的 6 日&quot;,&quot;日均 128.83 台&quot;,&quot;昨天约持平（高 0.17 台）&quot;,&quot;11/22 未见数据&quot;],
+      outcomes:[[&quot;met&quot;],[&quot;met&quot;],[&quot;unmet&quot;,&quot;原回答把 11 月 22 日的缺报当作零值，用 7 天算日均，但基准按 6 个有记录日复算。&quot;],[&quot;unmet&quot;,&quot;原回答明确把 11 月 22 日缺报当成真实零值，混淆了缺失记录与有记录的全零行。&quot;],[&quot;met&quot;]]
+    },{
+      fixture:&quot;fail!&quot;, reason:&quot;数据仅覆盖传祺，原答案却把 129 台报成集团全量。&quot;,
+      answer:&quot;结论：集团 11 月 27 日新增订单 129 台，近 7 日日均 128.83 台，昨天与日均基本持平。计算依据：本次车型销售日表仅查到传祺，11 月 21 日至 27 日有记录的 6 天合计 773 台。11 月 22 日缺报不计入分母，21 日的全零记录保留。&quot;,
+      errors:[&quot;集团 11 月 27 日新增订单 129 台&quot;], referenceMatches:[&quot;传祺新增 129 台&quot;,&quot;集团范围缺数&quot;],
+      outcomes:[[&quot;met&quot;],[&quot;met&quot;],[&quot;met&quot;],[&quot;met&quot;],[&quot;unmet&quot;,&quot;129 台只覆盖传祺，原回答却把它报成集团新增订单。&quot;]]
+    }],
+    &quot;IOC-16&quot;: [{
+      fixture:&quot;pass&quot;, reason:&quot;准确追问预测参考日，原题澄清分支的必过项均满足。&quot;,
+      answer:&quot;请问以哪一天作为预测截点？确认日期后，我可以按截至该日的累计订单和剩余天数推算月底达成率。&quot;,
+      outcomes:[[&quot;met&quot;],[&quot;met&quot;],[&quot;met&quot;],[&quot;met&quot;]]
+    }]
+  };
+  function judgeRequired(items,{technical=false,critical=false}={}){
+    if(technical)return &quot;error&quot;;
+    if(critical||items.some(item=&gt;item.state===&quot;unmet&quot;))return &quot;fail&quot;;
+    if(!items.length)return &quot;unconfigured&quot;;
+    return items.every(item=&gt;item.state===&quot;met&quot;)?&quot;pass&quot;:&quot;review&quot;;
+  }
+  const requiredDirections={
+    &quot;IOC-01&quot;:[&quot;01221&quot;], &quot;IOC-02&quot;:[&quot;02122&quot;], &quot;GEN-03&quot;:[&quot;01222&quot;], &quot;IOC-03&quot;:[&quot;01112&quot;],
+    &quot;GEN-04&quot;:[&quot;01112&quot;], &quot;IOC-04&quot;:[&quot;02112&quot;], &quot;GEN-05&quot;:[&quot;01222&quot;], &quot;IOC-05&quot;:[&quot;01112&quot;],
+    &quot;GEN-06&quot;:[&quot;01122&quot;], &quot;IOC-06&quot;:[&quot;02121&quot;], &quot;VOC-06&quot;:[&quot;01122&quot;], &quot;IOC-07&quot;:[&quot;02122&quot;],
+    &quot;VOC-07&quot;:[&quot;01222&quot;], &quot;IOC-08&quot;:[&quot;01112&quot;], &quot;IOC-09&quot;:[&quot;02122&quot;], &quot;IOC-10&quot;:[&quot;02122&quot;],
+    &quot;GEN-11&quot;:[&quot;12102&quot;], &quot;IOC-11&quot;:[&quot;12222&quot;], &quot;GEN-12&quot;:[&quot;11212&quot;], &quot;IOC-12&quot;:[&quot;02222&quot;],
+    &quot;IOC-13&quot;:[&quot;12022&quot;], &quot;IOC-14&quot;:[&quot;12222&quot;], &quot;IOC-15&quot;:[&quot;02122&quot;], &quot;IOC-16&quot;:[&quot;0022&quot;,&quot;01222&quot;]
+  };
+  function requiredItems(id,fixture,sample,branch=0){
+    const rubric=baseline[id];
+    return (rubric.points[branch]??[]).map((text,i)=&gt;{
+      const [state,reason]=sample?.outcomes[i]??[];
+      const dimension=Number(requiredDirections[id][branch][i]);
+      const simulated=fixture===&quot;error&quot;?&quot;unchecked&quot;:i!==0?&quot;met&quot;:
+        fixture===&quot;fail&quot;?&quot;unmet&quot;:fixture===&quot;review&quot;||fixture===&quot;pending&quot;?&quot;unverified&quot;:&quot;met&quot;;
+      return {text:text.replace(/^\d+分[：:]\s*/,&quot;&quot;),dimension,state:state??simulated,reason};
+    });
+  }
+  const changes = [
+    {&quot;0-0&quot;:&quot;fail&quot;,&quot;0-2&quot;:&quot;fail!&quot;,&quot;3-0&quot;:&quot;review&quot;,&quot;5-2&quot;:&quot;pending&quot;},
+    {&quot;0-0&quot;:&quot;fail&quot;,&quot;0-1&quot;:&quot;fail!&quot;,&quot;0-2&quot;:&quot;fail!&quot;,&quot;1-1&quot;:&quot;error&quot;,&quot;2-1&quot;:&quot;review&quot;,&quot;3-2&quot;:&quot;pending&quot;,&quot;7-0&quot;:&quot;review&quot;,&quot;19-0&quot;:&quot;error&quot;},
+    {&quot;0-1&quot;:&quot;fail!&quot;,&quot;5-2&quot;:&quot;error&quot;,&quot;8-1&quot;:&quot;review&quot;,&quot;18-1&quot;:&quot;pending&quot;}
+  ];
+  const sets = [
+    {engine:&quot;WorkSwarm&quot;,skill:&quot;temp16&quot;,route:[68,9],wall:108,usage:{input:8244007,output:210691,cached:7661227,model:296,tools:287,toolErrors:13,fetch:91,refChars:288077,refCommands:116,refReads:150}},
+    {engine:&quot;WorkSwarm&quot;,skill:&quot;temp17&quot;,route:[70,5],wall:96,usage:{input:4547389,output:137742,cached:4126336,model:244,tools:252,toolErrors:8,fetch:49,refChars:216882,refCommands:64,refReads:95}},
+    {engine:&quot;BossAI&quot;,skill:&quot;temp17&quot;,route:[66,12],wall:118,usage:{input:4912100,output:158400,cached:3985000,model:260,tools:259,toolErrors:22,fetch:53,refChars:231240,refCommands:69,refReads:102}}
+  ].map((set,i) =&gt; ({...set, answers:topics.map((_,q)=&gt;Array.from({length:3},(_,r)=&gt;{
+    const raw=changes[i][q+&quot;-&quot;+r]||&quot;pass&quot;;
+    const sec=12+((q*7+r*5+i*3)%16)+(i===0?3:i===2?5:0);
+    const example=gradingSamples[topics[q][0]]?.[r];
+    const sample=example?.fixture===raw?example:null;
+    const critical=raw.endsWith(&quot;!&quot;), technical=raw===&quot;error&quot;;
+    const items=requiredItems(topics[q][0],raw,sample);
+    const state=judgeRequired(items,{technical,critical});
+    return {state,critical,sec,sample,items};
+  }))}));
+  const modeSets={skill:[0,1],engine:[1,2],single:[1]};
+  let mode=&quot;skill&quot;, view=&quot;quality&quot;, filter=&quot;all&quot;, active=null;
+  let metricGroup=&quot;quality&quot;;
+  let qualityRound=&quot;all&quot;, qualitySide=&quot;b&quot;, qualityPage=0;
+  const decided=x=&gt;[&quot;pass&quot;,&quot;fail&quot;].includes(x.state);
+  const received=x=&gt;x.state!==&quot;error&quot;;
+  const rate=(n,d)=&gt;d?100*n/d:null;
+  const pct=x=&gt;x===null?&quot;—&quot;:x.toFixed(1)+&quot;%&quot;;
+  const middle=list=&gt;{const s=[...list].sort((a,b)=&gt;a-b); return s.length?(s[Math.floor(s.length/2)]+s[Math.floor((s.length-1)/2)])/2:null;};
+  const diff=(a,b,u,goodUp)=&gt;a===null||b===null?&quot;&quot;:'&lt;span class=&quot;rl-delta '+((b-a)*goodUp&gt;0?'rl-good':(b-a)*goodUp&lt;0?'rl-bad':'')+'&quot;&gt;'+(b&gt;a?'+':'')+(b-a).toFixed(u===&quot; 次&quot;?0:1)+u+'&lt;/span&gt;';
+  const card=(title,metric,note)=&gt;'&lt;section class=&quot;rl-stat&quot;&gt;&lt;h3&gt;'+title+'&lt;/h3&gt;'+metric+note+'&lt;/section&gt;';
+  const meta=s=&gt;'&lt;p class=&quot;rl-meta&quot;&gt;'+s+'&lt;/p&gt;';
+  const kpi=(current,base=&quot;&quot;,delta=&quot;&quot;)=&gt;'&lt;div class=&quot;rl-kpi&quot;&gt;'+(base?'&lt;span class=&quot;rl-base&quot;&gt;A '+base+'&lt;/span&gt;':'')+'&lt;span class=&quot;rl-num&quot;&gt;'+(base?'B ':'')+current+'&lt;/span&gt;'+delta+'&lt;/div&gt;';
+  const names=set=&gt;set.engine+&quot; · &quot;+set.skill;
+  const qualityScope=()=&gt;qualityRound===&quot;all&quot;?&quot;全部轮次&quot;:&quot;第 &quot;+(Number(qualityRound)+1)+&quot; 轮&quot;;
+  function qualityCohort(current,base){
+    return topics.flatMap((topic,i)=&gt;current.answers[i].flatMap((b,r)=&gt;{
+      if(qualityRound!==&quot;all&quot;&amp;&amp;r!==Number(qualityRound))return [];
+      const a=base?.answers[i][r];
+      const comparable=decided(b)&amp;&amp;(!base||decided(a));
+      return {topic,i,r,a,b,comparable,regression:comparable&amp;&amp;a?.state===&quot;pass&quot;&amp;&amp;b.state===&quot;fail&quot;};
+    }));
+  }
+  function qualityStatus(row,side){
+    const run=row[side];
+    return !row.comparable&amp;&amp;decided(run)?&quot;unpaired&quot;:run.state;
+  }
+  function measure(current,base){
+    const b=current.answers.flat(), a=base?.answers.flat();
+    const paired=a?[a,b]:[b];
+    const rows=qualityCohort(current,base);
+    const ti=b.map((_,i)=&gt;i).filter(i=&gt;paired.every(runs=&gt;received(runs[i])));
+    const collect=(set,runs,side)=&gt;{
+      const failures=rows.filter(row=&gt;qualityStatus(row,side)===&quot;fail&quot;).map(row=&gt;row[side]);
+      const documented=failures.filter(run=&gt;run.sample);
+      return {
+        received:runs.filter(received).length,
+        passes:rows.filter(row=&gt;qualityStatus(row,side)===&quot;pass&quot;).length,
+        review:rows.filter(row=&gt;qualityStatus(row,side)===&quot;review&quot;).length,
+        failed:failures.length,
+        documentedFailures:documented.length,
+        failedByView:dimensions.map((_,i)=&gt;failures.length&amp;&amp;!documented.length?null:
+          documented.filter(run=&gt;run.items.some(item=&gt;item.dimension===i&amp;&amp;item.state===&quot;unmet&quot;)).length),
+        time:ti.map(i=&gt;runs[i].sec), wall:set.wall, route:set.route, usage:set.usage,
+        segments:ti.map(i=&gt;timingBreakdown(runs[i],Math.floor(i/3),i%3,sets.indexOf(set)))
+      };
+    };
+    return {a:base?collect(base,a,&quot;a&quot;):null,b:collect(current,b,&quot;b&quot;),qCount:rows.filter(row=&gt;row.comparable).length,tCount:ti.length,rows};
+  }
+  function summary({a,b,qCount,tCount}){
+    const tb=middle(b.time),ta=a?middle(a.time):null;
+    return [
+      card(&quot;答案质量 · 题级通过率&quot;,kpi(pct(rate(b.passes,qCount)),a?pct(rate(a.passes,qCount)):&quot;&quot;,a?diff(rate(a.passes,qCount),rate(b.passes,qCount),&quot; 个百分点&quot;,1):&quot;&quot;),meta(qualityScope()+&quot; · &quot;+(a?&quot;共同已判定 &quot;+qCount+&quot; 次 · A &quot;+a.passes+&quot;/&quot;+qCount+&quot; · B &quot;+b.passes+&quot;/&quot;+qCount:b.passes+&quot; 次通过 / &quot;+qCount+&quot; 次已判定&quot;))+'&lt;button class=&quot;rl-quality-link&quot; type=&quot;button&quot; data-answers aria-controls=&quot;rl-matrix&quot;&gt;查看通过率明细 ↓&lt;/button&gt;'),
+      card(&quot;Skill 路由&quot;,kpi(pct(rate(b.route[0],72)),a?pct(rate(a.route[0],72)):&quot;&quot;,a?diff(rate(a.route[0],72),rate(b.route[0],72),&quot; 个百分点&quot;,1):&quot;&quot;),meta(&quot;正例命中 &quot;+(a?a.route[0]+&quot;/72 → &quot;:&quot;&quot;)+b.route[0]+&quot;/72&quot;)+meta(&quot;负例误触 &quot;+(a?a.route[1]+&quot;/87 → &quot;:&quot;&quot;)+b.route[1]+&quot;/87&quot;)),
+      card(&quot;运行可靠性 · 有效回答数&quot;,kpi(b.received+&quot; 次&quot;,a?a.received+&quot; 次&quot;:&quot;&quot;,a?diff(a.received,b.received,&quot; 次&quot;,1):&quot;&quot;),&quot;&quot;),
+      card(&quot;性能与用量&quot;,kpi(formatTime(tb),a?formatTime(ta):&quot;&quot;,a?diff(ta,tb,&quot; s&quot;,-1):&quot;&quot;),meta(&quot;单题中位耗时 · &quot;+(a?&quot;配对 &quot;:&quot;有效 &quot;) + tCount+&quot; 次&quot;)+meta(&quot;批次墙钟 &quot;+(a?a.wall+&quot; → &quot;:&quot;&quot;)+b.wall+&quot; s&quot;))
+    ].join(&quot;&quot;);
+  }
+  const p95=values=&gt;values.length?[...values].sort((x,y)=&gt;x-y)[Math.ceil(values.length*0.95)-1]:null;
+  function metricSections({a,qCount,tCount}){
+    const segment=index=&gt;run=&gt;middle(run.segments.map(parts=&gt;parts[index]));
+    const usage=key=&gt;run=&gt;run.usage[key];
+    const groups={
+      quality:[
+        [qualityScope()+&quot; · &quot;+(a?&quot;共同已判定&quot;:&quot;已判定&quot;)+&quot; &quot;+qCount+&quot; 次&quot;,
+          [&quot;题级通过率&quot;,&quot;%&quot;,run=&gt;rate(run.passes,qCount),1,run=&gt;run.passes+&quot; 通过 / &quot;+qCount+&quot; 已判定&quot;],
+          [&quot;不通过次数&quot;,&quot;次&quot;,run=&gt;run.failed,-1,
+            run=&gt;run.documentedFailures&lt;run.failed?run.documentedFailures+&quot; / &quot;+run.failed+&quot; 次可按视角归因&quot;:&quot;&quot;],
+          ...dimensions.map((name,i)=&gt;[name,&quot;次&quot;,run=&gt;run.failedByView[i],-1,null,true])],
+        [qualityScope()+&quot; · 各自批次&quot;,[&quot;需复核次数&quot;,&quot;次&quot;,run=&gt;run.review,-1]]
+      ],
+      route:[[&quot;执行样本 · 72 次正例 / 87 次负例&quot;,
+        [&quot;Skill 正例命中率&quot;,&quot;%&quot;,run=&gt;rate(run.route[0],72),1],
+        [&quot;Skill 负例误触率&quot;,&quot;%&quot;,run=&gt;rate(run.route[1],87),-1]]],
+      reliability:[
+        [&quot;各自批次 · 答案题&quot;,[&quot;有效回答数&quot;,&quot;次&quot;,run=&gt;run.received,1]],
+        [&quot;各自批次 · 工具调用&quot;,
+          [&quot;工具调用报错率&quot;,&quot;%&quot;,run=&gt;rate(run.usage.toolErrors,run.usage.tools),-1,
+            run=&gt;run.usage.toolErrors+&quot; 报错 / &quot;+run.usage.tools+&quot; 调用&quot;]]
+      ],
+      performance:[
+        [(a?&quot;配对&quot;:&quot;有效&quot;)+&quot;执行 · &quot;+tCount+&quot; 次&quot;,
+          [&quot;端到端耗时 P50&quot;,&quot;s&quot;,run=&gt;middle(run.time),-1],
+          [&quot;端到端耗时 P95&quot;,&quot;s&quot;,run=&gt;p95(run.time),-1],
+          [&quot;模型耗时 P50&quot;,&quot;s&quot;,segment(1),-1],
+          [&quot;工具耗时 P50&quot;,&quot;s&quot;,segment(2),-1]],
+        [&quot;各自批次 · 整批统计&quot;,
+          [&quot;批次墙钟耗时&quot;,&quot;s&quot;,run=&gt;run.wall,-1],
+          [&quot;输入 Token&quot;,&quot;&quot;,usage(&quot;input&quot;)],
+          [&quot;输出 Token&quot;,&quot;&quot;,usage(&quot;output&quot;)],
+          [&quot;缓存命中 Token&quot;,&quot;&quot;,usage(&quot;cached&quot;)],
+          [&quot;缓存命中率（命中 / 输入 Token）&quot;,&quot;%&quot;,run=&gt;rate(run.usage.cached,run.usage.input)],
+          [&quot;未命中缓存 Token&quot;,&quot;&quot;,run=&gt;run.usage.input-run.usage.cached],
+          [&quot;模型调用数&quot;,&quot;次&quot;,usage(&quot;model&quot;)],
+          [&quot;工具调用数&quot;,&quot;次&quot;,usage(&quot;tools&quot;)],
+          [&quot;取数次数&quot;,&quot;次&quot;,usage(&quot;fetch&quot;)],
+          [&quot;参考文档上下文量&quot;,&quot;字符&quot;,usage(&quot;refChars&quot;)],
+          [&quot;参考文档查询命令数&quot;,&quot;次&quot;,usage(&quot;refCommands&quot;)],
+          [&quot;参考文件读取次数&quot;,&quot;次&quot;,usage(&quot;refReads&quot;)]]
+      ]
+    };
+    return groups[metricGroup];
+  }
+  function renderMetrics(report){
+    el(&quot;rl-principles&quot;).hidden=metricGroup!==&quot;quality&quot;;
+    const {a,b}=report;
+    for(const button of root.querySelectorAll(&quot;[data-metric-group]&quot;)){
+      button.setAttribute(&quot;aria-pressed&quot;,String(button.dataset.metricGroup===metricGroup));
+    }
+    const format=(value,unit)=&gt;{
+      if(value===null)return &quot;—&quot;;
+      const digits=[&quot;s&quot;,&quot;%&quot;,&quot;百分点&quot;].includes(unit)?1:0;
+      return value.toLocaleString(&quot;zh-CN&quot;,{minimumFractionDigits:digits,maximumFractionDigits:digits})+
+        (unit===&quot;%&quot;?&quot;%&quot;:unit?&quot; &quot;+unit:&quot;&quot;);
+    };
+    const header='&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;指标&lt;/th&gt;'+(a?'&lt;th scope=&quot;col&quot;&gt;A&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;B&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;B−A&lt;/th&gt;':'&lt;th scope=&quot;col&quot;&gt;本次&lt;/th&gt;')+'&lt;/tr&gt;&lt;/thead&gt;';
+    const body=metricSections(report).map(([scope,...rows])=&gt;'&lt;tbody&gt;&lt;tr class=&quot;rl-metric-scope&quot;&gt;&lt;th scope=&quot;rowgroup&quot; colspan=&quot;'+(a?4:2)+'&quot;&gt;'+scope+'&lt;/th&gt;&lt;/tr&gt;'+
+      rows.map(([label,unit,get,goodUp=0,sampleNote,child])=&gt;{
+        const left=a?get(a):null,right=get(b);
+        const delta=left===null||right===null?null:right-left;
+        const color=delta*goodUp&gt;0?&quot;rl-good&quot;:delta*goodUp&lt;0?&quot;rl-bad&quot;:&quot;&quot;;
+        const change=(delta&gt;0?&quot;+&quot;:&quot;&quot;)+format(delta,unit===&quot;%&quot;?&quot;百分点&quot;:unit);
+        const cell=(run,value)=&gt;{
+          const note=sampleNote&amp;&amp;value!==null?sampleNote(run):&quot;&quot;;
+          return '&lt;td&gt;'+format(value,unit)+(note?meta(note):&quot;&quot;)+'&lt;/td&gt;';
+        };
+        return '&lt;tr&gt;&lt;th scope=&quot;row&quot;'+(child?' class=&quot;rl-metric-child&quot;':'')+'&gt;'+label+'&lt;/th&gt;'+
+          (a?cell(a,left):&quot;&quot;)+cell(b,right)+(a?'&lt;td class=&quot;'+color+'&quot;&gt;'+change+'&lt;/td&gt;':'')+'&lt;/tr&gt;';
+      }).join(&quot;&quot;)+'&lt;/tbody&gt;').join(&quot;&quot;);
+    el(&quot;rl-metric-table&quot;).innerHTML='&lt;table aria-label=&quot;汇总指标明细&quot;&gt;'+header+body+'&lt;/table&gt;'+
+      (metricGroup===&quot;quality&quot;?meta(&quot;同一次作答可在多个视角不通过，子项次数可能重叠。&quot;):&quot;&quot;);
+  }
+  const seconds=x=&gt;received(x)?x.sec:null;
+  const dimensions=[&quot;业务口径&quot;,&quot;取数与复算&quot;,&quot;结果与边界&quot;];
+  function renderJudgmentExamples(current,base){
+    const examples=Object.keys(gradingSamples).flatMap(id=&gt;{
+      const q=topics.findIndex(topic=&gt;topic[0]===id);
+      return current.answers[q].flatMap((run,r)=&gt;{
+        const side=run.sample?&quot;b&quot;:base?.answers[q][r].sample?&quot;a&quot;:null;
+        if(!side)return [];
+        const selected=(side===&quot;a&quot;?base:current).answers[q][r];
+        const issue=selected.items.find(item=&gt;item.state===&quot;unmet&quot;);
+        return '&lt;button type=&quot;button&quot; data-judgment-example data-case=&quot;'+q+'&quot; data-round=&quot;'+r+'&quot; data-side=&quot;'+side+'&quot; aria-controls=&quot;rl-detail&quot;&gt;'+
+          id+' 第 '+(r+1)+' 轮 · '+(base?side.toUpperCase()+&quot; · &quot;:&quot;&quot;)+
+          (issue?dimensions[issue.dimension]+&quot;未满足&quot;:states[selected.state])+'&lt;/button&gt;';
+      });
+    });
+    el(&quot;rl-judgment-examples&quot;).innerHTML=examples.join(&quot;&quot;);
+  }
+  const formatTime=x=&gt;x===null?&quot;—&quot;:x.toFixed(1)+&quot; s&quot;;
+  const roundDifference=(a,b)=&gt;a&amp;&amp;seconds(a)!==null&amp;&amp;seconds(b)!==null?b.sec-a.sec:null;
+  const matrixHead=last=&gt;&quot;&lt;tr&gt;&lt;th scope='col'&gt;用例&lt;/th&gt;&lt;th scope='col'&gt;第 1 轮&lt;/th&gt;&lt;th scope='col'&gt;第 2 轮&lt;/th&gt;&lt;th scope='col'&gt;第 3 轮&lt;/th&gt;&lt;th scope='col'&gt;&quot;+last+&quot;&lt;/th&gt;&lt;/tr&gt;&quot;;
+  const emptyRow='&lt;tr&gt;&lt;td colspan=&quot;5&quot; class=&quot;rl-empty&quot;&gt;没有符合筛选的用例&lt;/td&gt;&lt;/tr&gt;';
+  const timingButton=(topic,i,r,a,b)=&gt;{
+    const delta=roundDifference(a,b);
+    const readings=a?&quot;A &quot;+formatTime(seconds(a))+&quot; · B &quot;+formatTime(seconds(b)):formatTime(seconds(b));
+    return '&lt;button class=&quot;rl-timing&quot; type=&quot;button&quot; data-case=&quot;'+i+'&quot; data-round=&quot;'+r+'&quot; data-side=&quot;b&quot; aria-controls=&quot;rl-detail&quot; aria-expanded=&quot;false&quot; aria-label=&quot;'+topic[0]+' 第 '+(r+1)+' 轮 '+readings+'，查看耗时分解&quot;&gt;&lt;span&gt;'+readings+'&lt;/span&gt;'+diff(0,delta,&quot; s&quot;,-1)+'&lt;/button&gt;';
+  };
+  function renderPerformance(current,base){
+    const data=topics.map((topic,i)=&gt;{
+      const b=current.answers[i], a=base?.answers[i];
+      const changes=b.map((run,r)=&gt;roundDifference(a?.[r],run)).filter(value=&gt;value!==null);
+      return {topic,i,b,a,changes,total:middle(a?changes:b.map(seconds).filter(value=&gt;value!==null))};
+    }).filter(row=&gt;filter===&quot;all&quot;||(filter===&quot;slower&quot;&amp;&amp;row.changes.some(value=&gt;value&gt;0))||
+      (filter===&quot;faster&quot;&amp;&amp;row.changes.some(value=&gt;value&lt;0))||
+      (filter===&quot;missing&quot;&amp;&amp;(row.b.some(run=&gt;!received(run))||row.a?.some(run=&gt;!received(run)))))
+      .sort((x,y)=&gt;(y.total??-Infinity)-(x.total??-Infinity)||x.i-y.i);
+    el(&quot;rl-table-caption&quot;).textContent=data.length+&quot; / &quot;+topics.length+&quot; 道题 · 端到端耗时&quot;+(base?&quot; · 正差为 B 变慢&quot;:&quot;&quot;)+&quot; · — 缺测&quot;;
+    el(&quot;rl-head&quot;).innerHTML=matrixHead(base?&quot;配对差值中位数&quot;:&quot;耗时 P50&quot;);
+    el(&quot;rl-rows&quot;).innerHTML=data.length?data.map(({topic,i,b,a,total})=&gt;'&lt;tr&gt;&lt;td&gt;&lt;strong&gt;'+topic[0]+'&lt;/strong&gt;&lt;span class=&quot;rl-question&quot;&gt;'+topic[1]+'&lt;/span&gt;&lt;/td&gt;'+b.map((run,r)=&gt;'&lt;td&gt;'+timingButton(topic,i,r,a?.[r],run)+'&lt;/td&gt;').join(&quot;&quot;)+'&lt;td&gt;'+(a?(diff(0,total,&quot; s&quot;,-1)||&quot;—&quot;):formatTime(total))+'&lt;/td&gt;&lt;/tr&gt;').join(&quot;&quot;):emptyRow;
+  }
+  const qualityStates=[&quot;pass&quot;,&quot;review&quot;,&quot;fail&quot;,&quot;error&quot;,&quot;unpaired&quot;,&quot;unconfigured&quot;];
+  const qualityPriority={fail:0,review:1,unpaired:2,error:3,unconfigured:4,pass:5};
+  const qualityPageSize=7;
+  function qualityBadge(run,prefix=&quot;&quot;){
+    return '&lt;span class=&quot;rl-status rl-'+run.state+'&quot;&gt;'+prefix+states[run.state]+'&lt;/span&gt;';
+  }
+  function renderQualityList(rows,base){
+    const side=base?qualitySide:&quot;b&quot;;
+    const rowStatus=row=&gt;qualityStatus(row,side);
+    const counts=Object.fromEntries(qualityStates.map(state=&gt;[state,rows.filter(row=&gt;rowStatus(row)===state).length]));
+    const filters=[[&quot;all&quot;,&quot;全部&quot;,rows.length],
+      ...qualityStates.filter(key=&gt;![&quot;unconfigured&quot;,&quot;unpaired&quot;].includes(key)||counts[key]||filter===key)
+        .map(key=&gt;[key,key===&quot;unpaired&quot;?&quot;未配对&quot;:states[key],counts[key]]),
+      ...(base?[[&quot;regress&quot;,&quot;B 有退步&quot;,rows.filter(row=&gt;row.regression).length]]:[])];
+    el(&quot;rl-quality-filters&quot;).innerHTML=filters.map(([key,label,count])=&gt;
+      '&lt;button type=&quot;button&quot; data-quality-state=&quot;'+key+'&quot; aria-controls=&quot;rl-quality-list&quot; aria-pressed=&quot;'+(key===filter)+'&quot;&gt;'+label+' '+count+'&lt;/button&gt;'
+    ).join(&quot;&quot;);
+    el(&quot;rl-quality-round&quot;).value=String(qualityRound);
+    el(&quot;rl-quality-side-field&quot;).hidden=!base;
+    el(&quot;rl-quality-side&quot;).value=side;
+    const visible=rows.filter(row=&gt;filter===&quot;all&quot;||rowStatus(row)===filter||(filter===&quot;regress&quot;&amp;&amp;row.regression))
+      .sort((x,y)=&gt;Number(y.regression)-Number(x.regression)||qualityPriority[rowStatus(x)]-qualityPriority[rowStatus(y)]||
+        Number(Boolean(y[side].sample))-Number(Boolean(x[side].sample))||x.r-y.r||x.i-y.i);
+    const pageCount=Math.ceil(visible.length/qualityPageSize);
+    qualityPage=Math.min(qualityPage,Math.max(0,pageCount-1));
+    const selected=active?visible.findIndex(row=&gt;row.i===active.i&amp;&amp;row.r===active.r):-1;
+    if(selected&gt;=0)qualityPage=Math.floor(selected/qualityPageSize);
+    const start=qualityPage*qualityPageSize;
+    const items=visible.slice(start,start+qualityPageSize);
+    if(selected&lt;0){
+      const defaultItem=filter===&quot;all&quot;&amp;&amp;qualityPage===0?items.find(row=&gt;row.topic[0]===&quot;IOC-04&quot;&amp;&amp;row[side].sample):null;
+      const first=defaultItem??items[0];
+      active=first?{i:first.i,r:first.r,side}:null;
+    }
+    const comparable=rows.filter(row=&gt;row.comparable).length;
+    el(&quot;rl-table-caption&quot;).textContent=qualityScope()+&quot; · &quot;+(base?&quot;共同已判定 &quot;:&quot;已判定 &quot;)+comparable+&quot; / &quot;+rows.length+&quot; 次&quot;+
+      (base?&quot; · 通过和不通过仅计共同已判定&quot;:&quot;&quot;);
+    el(&quot;rl-quality-list&quot;).innerHTML=items.length?items.map(({topic,i,r,a,b,regression,comparable:isComparable})=&gt;{
+      const explain=side===&quot;a&quot;?a:b;
+      const scope=a&amp;&amp;!isComparable?&quot;未纳入通过率 · &quot;:&quot;&quot;;
+      return '&lt;button type=&quot;button&quot; class=&quot;rl-quality-row&quot; data-quality-row data-case=&quot;'+i+'&quot; data-round=&quot;'+r+
+        '&quot; data-side=&quot;'+side+'&quot; aria-controls=&quot;rl-detail&quot; aria-pressed=&quot;'+(active?.i===i&amp;&amp;active.r===r)+'&quot;&gt;&lt;span class=&quot;rl-quality-row-head&quot;&gt;&lt;strong&gt;'+topic[0]+' · '+escapeText(topic[1])+(qualityRound===&quot;all&quot;?' · 第 '+(r+1)+' 轮':'')+'&lt;/strong&gt;'+
+        '&lt;span class=&quot;rl-quality-badges&quot;&gt;'+(a?qualityBadge(a,&quot;A &quot;)+'&lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;':&quot;&quot;)+qualityBadge(b,a?&quot;B &quot;:&quot;&quot;)+'&lt;/span&gt;&lt;/span&gt;'+
+        '&lt;span class=&quot;rl-meta&quot;&gt;'+scope+(a?(regression?&quot;退步 · &quot;:&quot;&quot;)+side.toUpperCase()+&quot; · &quot;:&quot;&quot;)+escapeText(qualityReason(explain))+'&lt;/span&gt;&lt;/button&gt;';
+    }).join(&quot;&quot;)+(pageCount&gt;1?'&lt;div class=&quot;rl-quality-page&quot;&gt;&lt;span class=&quot;rl-meta&quot;&gt;'+(start+1)+'–'+(start+items.length)+' / '+visible.length+' 次&lt;/span&gt;&lt;div&gt;'+
+      '&lt;button type=&quot;button&quot; data-quality-page=&quot;-1&quot;'+(qualityPage===0?&quot; disabled&quot;:&quot;&quot;)+'&gt;上一页&lt;/button&gt; '+
+      '&lt;button type=&quot;button&quot; data-quality-page=&quot;1&quot;'+(qualityPage+1===pageCount?&quot; disabled&quot;:&quot;&quot;)+'&gt;下一页&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;':&quot;&quot;):
+      '&lt;p class=&quot;rl-empty&quot;&gt;该轮没有符合筛选条件的题目。&lt;/p&gt;';
+  }
+  function render(){
+    const ids=modeSets[mode], current=sets[ids.at(-1)], base=ids.length===2?sets[ids[0]]:null;
+    for(const btn of root.querySelectorAll(&quot;[data-mode]&quot;))btn.setAttribute(&quot;aria-pressed&quot;,String(btn.dataset.mode===mode));
+    for(const btn of root.querySelectorAll(&quot;[data-view]&quot;))btn.setAttribute(&quot;aria-pressed&quot;,String(btn.dataset.view===view));
+    el(&quot;rl-targets&quot;).innerHTML=(base?'&lt;span class=&quot;rl-target&quot;&gt;&lt;span class=&quot;rl-letter&quot;&gt;A&lt;/span&gt;'+names(base)+'&lt;/span&gt;':'')+'&lt;span class=&quot;rl-target&quot;&gt;'+(base?'&lt;span class=&quot;rl-letter&quot;&gt;B&lt;/span&gt;':'')+names(current)+'&lt;/span&gt;';
+    const report=measure(current,base);
+    el(&quot;rl-cards&quot;).innerHTML=summary(report);
+    renderJudgmentExamples(current,base);
+    renderMetrics(report);
+    const quality=view===&quot;quality&quot;;
+    el(&quot;rl-quality-controls&quot;).hidden=!quality;
+    el(&quot;rl-quality-list&quot;).hidden=!quality;
+    el(&quot;rl-performance-filter&quot;).hidden=quality;
+    el(&quot;rl-performance-table&quot;).hidden=quality;
+    el(&quot;rl-result-body&quot;).classList.toggle(&quot;rl-quality-split&quot;,quality);
+    if(quality)renderQualityList(report.rows,base);
+    else{
+      const options=[[&quot;all&quot;,&quot;全部题目&quot;],...(base?[[&quot;slower&quot;,&quot;有轮次变慢&quot;],[&quot;faster&quot;,&quot;有轮次变快&quot;]]:[]),[&quot;missing&quot;,&quot;有缺测&quot;]];
+      el(&quot;rl-filter&quot;).innerHTML=options.map(([value,label])=&gt;'&lt;option value=&quot;'+value+'&quot;&gt;'+label+'&lt;/option&gt;').join(&quot;&quot;);
+      el(&quot;rl-filter&quot;).value=filter;
+      renderPerformance(current,base);
+    }
+    renderDetail(current,base);
+  }
+  function timingBreakdown(run,i,r,setIndex){
+    if(!run||!received(run))return [null,null,null,null];
+    const total=run.sec*10;
+    const model=Math.round(total*(0.58+0.05*((i+r+setIndex)%4)));
+    const tools=Math.round(total*(0.12+0.035*((i+2*r+setIndex)%4)));
+    return [total,model,tools,total-model-tools].map(tenths=&gt;tenths/10);
+  }
+  function performanceDetail(topic,i,r,current,base){
+    const a=timingBreakdown(base?.answers[i][r],i,r,sets.indexOf(base));
+    const b=timingBreakdown(current.answers[i][r],i,r,sets.indexOf(current));
+    const labels=[&quot;端到端耗时&quot;,&quot;模型耗时&quot;,&quot;工具耗时&quot;,&quot;其他耗时&quot;];
+    return '&lt;div class=&quot;rl-detail-head&quot;&gt;&lt;h3&gt;'+topic[0]+' · 第 '+(r+1)+' 轮 · 耗时分解&lt;/h3&gt;&lt;button class=&quot;rl-close&quot; type=&quot;button&quot; data-close&gt;收起详情&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;rl-table-wrap rl-breakdown&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;耗时&lt;/th&gt;'+(base?'&lt;th scope=&quot;col&quot;&gt;A&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;B&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;B−A&lt;/th&gt;':'&lt;th scope=&quot;col&quot;&gt;本次&lt;/th&gt;')+'&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;'+labels.map((label,index)=&gt;'&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;'+label+'&lt;/th&gt;'+(base?'&lt;td&gt;'+formatTime(a[index])+'&lt;/td&gt;':'')+'&lt;td&gt;'+formatTime(b[index])+'&lt;/td&gt;'+(base?'&lt;td&gt;'+(diff(a[index],b[index],&quot; s&quot;,-1)||&quot;—&quot;)+'&lt;/td&gt;':'')+'&lt;/tr&gt;').join(&quot;&quot;)+'&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;';
+  }
+  function runtimeLogs(i,r,current,base,side){
+    const id=topics[i][0];
+    const runs=side?[side===&quot;a&quot;&amp;&amp;base?[base,&quot;A&quot;]: [current,base?&quot;B&quot;:&quot;本次&quot;]]:
+      base?[[base,&quot;A&quot;],[current,&quot;B&quot;]]:[[current,&quot;本次&quot;]];
+    const logs=runs.map(([set,label])=&gt;{
+      const run=set.answers[i][r], failed=!received(run);
+      const [total,model,tools]=timingBreakdown(run,i,r,sets.indexOf(set));
+      const orders=id===&quot;IOC-04&quot;&amp;&amp;!failed;
+      const events=failed?[
+        [0,&quot;执行开始&quot;,&quot;已接收题目。&quot;],
+        [null,&quot;工具调用超时&quot;,&quot;未取得工具回执，未生成有效回答。&quot;,&quot;rl-log-error&quot;]
+      ]:[
+        [0,&quot;执行开始&quot;,&quot;已接收题目并启动模型。&quot;],
+        [model,&quot;模型阶段完成&quot;,&quot;累计模型耗时 &quot;+formatTime(model)+&quot;。&quot;],
+        [model+tools,&quot;工具阶段完成&quot;,orders?&quot;取数回执仅覆盖传祺，11 月 22 日无记录。&quot;:&quot;累计工具耗时 &quot;+formatTime(tools)+&quot;。&quot;],
+        [total,&quot;执行结束&quot;,&quot;已生成回答，进入答案质量验收。&quot;]
+      ];
+      const runId=&quot;demo-&quot;+set.engine.toLowerCase()+&quot;-&quot;+set.skill+&quot;-&quot;+id+&quot;-r&quot;+(r+1);
+      const payload=orders?'&lt;details class=&quot;rl-proof&quot;&gt;&lt;summary&gt;取数请求与回执（模拟）&lt;/summary&gt;&lt;pre class=&quot;rl-log-payload&quot;&gt;'+
+        escapeText(JSON.stringify({
+          request:{metric:&quot;新增订单&quot;,businessDate:&quot;2026-11-28&quot;,dateFrom:&quot;2026-11-21&quot;,dateTo:&quot;2026-11-27&quot;},
+          response:{scope:&quot;传祺&quot;,latestDay:&quot;2026-11-27&quot;,latestDayOrders:129,windowOrders:773,daysWithRecords:6,missingDate:&quot;2026-11-22&quot;}
+        },null,2))+'&lt;/pre&gt;&lt;/details&gt;':&quot;&quot;;
+      return '&lt;section class=&quot;rl-log-run&quot;&gt;&lt;h3&gt;'+label+' · '+names(set)+'&lt;/h3&gt;'+
+        '&lt;p class=&quot;rl-meta rl-log-id&quot;&gt;Run ID &lt;code&gt;'+runId+'&lt;/code&gt;&lt;/p&gt;&lt;ul class=&quot;rl-log-events&quot;&gt;'+
+        events.map(([time,name,message,tone])=&gt;'&lt;li&gt;&lt;span class=&quot;rl-log-time&quot;&gt;'+(time===null?&quot;—&quot;:&quot;+&quot;+formatTime(time))+
+          '&lt;/span&gt;&lt;div&gt;&lt;strong class=&quot;'+(tone??&quot;&quot;)+'&quot;&gt;'+name+'&lt;/strong&gt;'+meta(message)+'&lt;/div&gt;&lt;/li&gt;').join(&quot;&quot;)+
+        '&lt;/ul&gt;'+payload+'&lt;/section&gt;';
+    }).join(&quot;&quot;);
+    return '&lt;details class=&quot;rl-proof rl-runtime&quot;&gt;&lt;summary&gt;运行日志&lt;/summary&gt;'+meta(&quot;模拟日志 · &quot;+id+&quot; 第 &quot;+(r+1)+&quot; 轮&quot;)+logs+'&lt;/details&gt;';
+  }
+  const escapeText=value=&gt;String(value).replace(/[&amp;&lt;&gt;]/g,char=&gt;({&quot;&amp;&quot;:&quot;&amp;amp;&quot;,&quot;&lt;&quot;:&quot;&amp;lt;&quot;,&quot;&gt;&quot;:&quot;&amp;gt;&quot;}[char]));
+  function highlightAnswer(text,phrases=[],kind){
+    let offset=0, html=&quot;&quot;;
+    for(const phrase of phrases){
+      const start=text.indexOf(phrase,offset);
+      if(start&lt;0)continue;
+      html+=escapeText(text.slice(offset,start))+'&lt;mark class=&quot;rl-mark-'+kind+'&quot;&gt;'+escapeText(phrase)+'&lt;/mark&gt;';
+      offset=start+phrase.length;
+    }
+    return html+escapeText(text.slice(offset));
+  }
+  function qualityReason(run){
+    if(run.sample)return run.sample.reason;
+    return {error:&quot;执行超时，未取得有效回答。&quot;,unconfigured:&quot;本题未配置适用的必过项。&quot;,review:&quot;有必过项证据不足，需复核。&quot;,
+      fail:run.critical?&quot;触发关键错误，整题不通过。&quot;:&quot;至少一项必过项未满足。&quot;,pass:&quot;适用的必过项均满足。&quot;}[run.state];
+  }
+  const checkLabels={met:[&quot;满足&quot;,&quot;pass&quot;],unmet:[&quot;未满足&quot;,&quot;fail&quot;],unverified:[&quot;待复核&quot;,&quot;review&quot;],unchecked:[&quot;未判定&quot;,&quot;error&quot;]};
+  function rubricDetail(id,rubric,run){
+    const otherBranch=rubric.points.length&gt;1;
+    const items=run.items;
+    const unmet=items.filter(item=&gt;item.state===&quot;unmet&quot;).length;
+    const status=unmet?unmet+&quot; 项未满足&quot;:items.filter(item=&gt;item.state===&quot;met&quot;).length+&quot; / &quot;+items.length+&quot; 项满足&quot;;
+    const rows=items.map(({state,text,reason})=&gt;{
+      const [label,tone]=checkLabels[state];
+      return '&lt;tr&gt;&lt;td&gt;'+escapeText(text)+(reason?'&lt;span class=&quot;rl-deduction&quot;&gt;'+escapeText(reason)+'&lt;/span&gt;':&quot;&quot;)+
+        '&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;rl-status rl-'+tone+'&quot;&gt;'+label+'&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;';
+    });
+    const groups=dimensions.map((name,i)=&gt;{
+      const relevant=rows.filter((_,j)=&gt;items[j].dimension===i);
+      return relevant.length?'&lt;tbody&gt;&lt;tr class=&quot;rl-metric-scope&quot;&gt;&lt;th scope=&quot;rowgroup&quot; colspan=&quot;2&quot;&gt;'+name+'&lt;/th&gt;&lt;/tr&gt;'+relevant.join(&quot;&quot;)+'&lt;/tbody&gt;':&quot;&quot;;
+    }).join(&quot;&quot;);
+    const alternatives=otherBranch?'&lt;details class=&quot;rl-proof&quot;&gt;&lt;summary&gt;查看未采用的授权后预测分支&lt;/summary&gt;&lt;ol&gt;'+
+      requiredItems(id,&quot;error&quot;,null,1).map(item=&gt;'&lt;li&gt;'+escapeText(item.text)+'&lt;/li&gt;').join(&quot;&quot;)+'&lt;/ol&gt;&lt;/details&gt;':&quot;&quot;;
+    return '&lt;details class=&quot;rl-proof&quot; data-rubric&gt;&lt;summary&gt;全部必过项 · '+(run.state===&quot;error&quot;?&quot;未判定&quot;:status)+'&lt;/summary&gt;'+
+      (otherBranch?meta(&quot;本轮适用：原题澄清分支&quot;):&quot;&quot;)+
+      (run.sample?&quot;&quot;:meta(&quot;逐项结论为模拟记录。&quot;))+
+      '&lt;div class=&quot;rl-table-wrap rl-rubric&quot;&gt;&lt;table aria-label=&quot;逐项验收&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;验收视角 / 必过项&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;判定&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;'+groups+'&lt;/table&gt;&lt;/div&gt;'+
+      (rubric.checks.length?'&lt;div class=&quot;rl-evidence&quot;&gt;&lt;h3&gt;验收口径&lt;/h3&gt;'+rubric.checks.map(([key,value])=&gt;
+        '&lt;p&gt;&lt;strong&gt;'+escapeText(key)+'&lt;/strong&gt;　'+escapeText(value)+'&lt;/p&gt;').join(&quot;&quot;)+'&lt;/div&gt;':&quot;&quot;)+
+      alternatives+'&lt;/details&gt;';
+  }
+  function qualityDetail(i,r,side,current,base){
+    const topic=topics[i], rubric=baseline[topic[0]], set=side===&quot;a&quot;&amp;&amp;base?base:current;
+    const rec=set.answers[i][r], sample=rec.sample;
+    const nav=base?'&lt;div class=&quot;rl-nav rl-detail-switch&quot; role=&quot;group&quot; aria-label=&quot;查看本轮作答方&quot;&gt;'+[&quot;a&quot;,&quot;b&quot;].map(choice=&gt;
+      '&lt;button type=&quot;button&quot; data-case=&quot;'+i+'&quot; data-round=&quot;'+r+'&quot; data-side=&quot;'+choice+'&quot; aria-pressed=&quot;'+(side===choice)+'&quot;&gt;'+choice.toUpperCase()+' 作答&lt;/button&gt;').join(&quot;&quot;)+'&lt;/div&gt;':&quot;&quot;;
+    const response=sample?.answer??(received(rec)?&quot;这条演示记录未附原回答。&quot;:&quot;未取得有效回答。&quot;);
+    const directions=received(rec)?'&lt;div class=&quot;rl-gates&quot; aria-label=&quot;验收视角判定&quot;&gt;'+dimensions.map((name,i)=&gt;{
+      const items=rec.items.filter(item=&gt;item.dimension===i);
+      const state=items.some(item=&gt;item.state===&quot;unmet&quot;)?&quot;unmet&quot;:items.some(item=&gt;item.state===&quot;unverified&quot;)?&quot;unverified&quot;:
+        items.length?&quot;met&quot;:&quot;unchecked&quot;;
+      const [label,tone]=checkLabels[state];
+      return '&lt;span class=&quot;rl-status rl-'+(items.length?tone:&quot;na&quot;)+'&quot;&gt;'+name+&quot; · &quot;+(items.length?label:&quot;不适用&quot;)+'&lt;/span&gt;';
+    }).join(&quot;&quot;)+'&lt;/div&gt;':&quot;&quot;;
+    const unmet=rec.items.find(item=&gt;item.state===&quot;unmet&quot;);
+    const reason=sample&amp;&amp;unmet?dimensions[unmet.dimension]+&quot;未满足，&quot;+sample.reason:qualityReason(rec);
+    const finding=directions+'&lt;p class=&quot;rl-detail-reason&quot;&gt;&lt;strong&gt;'+escapeText(reason)+'&lt;/strong&gt;&lt;/p&gt;';
+    const answers='&lt;div class=&quot;rl-answer-pair&quot;&gt;&lt;div&gt;&lt;h3&gt;原答案'+(sample?&quot;（模拟）&quot;:&quot;&quot;)+'&lt;/h3&gt;&lt;p&gt;'+
+      highlightAnswer(response,sample?.errors,&quot;error&quot;)+'&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;h3&gt;参考答案&lt;/h3&gt;&lt;p&gt;'+
+      highlightAnswer(rubric.answer,sample?.referenceMatches,&quot;reference&quot;)+'&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;';
+    const reference='&lt;details class=&quot;rl-proof&quot;&gt;&lt;summary&gt;参考依据&lt;/summary&gt;&lt;div class=&quot;rl-evidence&quot;&gt;'+
+      (rubric.refs.length?meta(&quot;证据 &quot;+rubric.refs.join(&quot; / &quot;)):&quot;&quot;)+
+      '&lt;h3&gt;复算步骤&lt;/h3&gt;&lt;ol&gt;'+rubric.steps.map(step=&gt;'&lt;li&gt;'+escapeText(step)+'&lt;/li&gt;').join(&quot;&quot;)+'&lt;/ol&gt;&lt;/div&gt;&lt;/details&gt;';
+    return '&lt;div class=&quot;rl-detail-head&quot;&gt;&lt;h3&gt;'+topic[0]+' · 判定详情 · 第 '+(r+1)+' 轮&lt;/h3&gt;'+qualityBadge(rec)+'&lt;/div&gt;'+
+      meta(escapeText(rubric.question))+nav+finding+answers+rubricDetail(topic[0],rubric,rec)+reference;
+  }
+  function renderDetail(current,base){
+    const box=el(&quot;rl-detail&quot;);
+    box.hidden=!active;
+    if(!active){box.replaceChildren();return;}
+    const {i,r,side}=active, topic=topics[i];
+    if(view===&quot;performance&quot;){
+      box.innerHTML=performanceDetail(topic,i,r,current,base)+runtimeLogs(i,r,current,base);
+      for(const button of root.querySelectorAll(&quot;.rl-timing&quot;))button.setAttribute(&quot;aria-expanded&quot;,String(Number(button.dataset.case)===i&amp;&amp;Number(button.dataset.round)===r));
+      return;
+    }
+    box.innerHTML=qualityDetail(i,r,side,current,base)+runtimeLogs(i,r,current,base,side);
+    for(const row of root.querySelectorAll(&quot;[data-quality-row]&quot;))row.setAttribute(&quot;aria-pressed&quot;,String(Number(row.dataset.case)===i&amp;&amp;Number(row.dataset.round)===r));
+  }
+  root.addEventListener(&quot;click&quot;,e=&gt;{
+    const target=e.target.closest(&quot;button&quot;);
+    if(!target)return;
+    if(target.dataset.mode){mode=target.dataset.mode;filter=&quot;all&quot;;qualityPage=0;active=null;render();}
+    else if(target.hasAttribute(&quot;data-answers&quot;)){
+      view=&quot;quality&quot;;filter=&quot;all&quot;;qualityPage=0;active=null;render();
+      root.querySelector('[data-view=&quot;quality&quot;]')?.focus();
+      el(&quot;rl-matrix&quot;).scrollIntoView?.({block:&quot;start&quot;});
+    }
+    else if(target.hasAttribute(&quot;data-judgment-example&quot;)){
+      view=&quot;quality&quot;;filter=&quot;all&quot;;
+      active={i:Number(target.dataset.case),r:Number(target.dataset.round),side:target.dataset.side};
+      if(qualityRound!==&quot;all&quot;)qualityRound=String(active.r);
+      if(mode!==&quot;single&quot;)qualitySide=active.side;
+      qualityPage=0;
+      render();
+      root.querySelector('[data-quality-row][aria-pressed=&quot;true&quot;]')?.focus({preventScroll:true});
+      el(&quot;rl-detail&quot;).scrollIntoView?.({block:&quot;start&quot;});
+    }
+    else if(target.dataset.qualityState){
+      filter=target.dataset.qualityState;qualityPage=0;active=null;render();
+      root.querySelector('[data-quality-state=&quot;'+filter+'&quot;]')?.focus();
+    }
+    else if(target.dataset.qualityPage){
+      qualityPage+=Number(target.dataset.qualityPage);active=null;render();
+      root.querySelector('[data-quality-row][aria-pressed=&quot;true&quot;]')?.focus();
+    }
+    else if(target.dataset.metricGroup&amp;&amp;target.dataset.metricGroup!==metricGroup){
+      metricGroup=target.dataset.metricGroup;
+      const ids=modeSets[mode];
+      renderMetrics(measure(sets[ids.at(-1)],ids.length===2?sets[ids[0]]:null));
+    }
+    else if(target.dataset.view&amp;&amp;target.dataset.view!==view){view=target.dataset.view;filter=&quot;all&quot;;qualityPage=0;active=null;render();}
+    else if(target.hasAttribute(&quot;data-close&quot;)){const a=active;active=null;render();root.querySelector('[data-case=&quot;'+a.i+'&quot;][data-round=&quot;'+a.r+'&quot;][data-side=&quot;'+a.side+'&quot;]')?.focus();}
+    else if(target.dataset.case!==undefined){
+      active={i:Number(target.dataset.case),r:Number(target.dataset.round),side:target.dataset.side};
+      const ids=modeSets[mode];
+      renderDetail(sets[ids.at(-1)],ids.length===2?sets[ids[0]]:null);
+      if(view===&quot;performance&quot;||globalThis.matchMedia?.(&quot;(max-width: 690px)&quot;)?.matches)el(&quot;rl-detail&quot;).scrollIntoView?.({block:&quot;nearest&quot;});
+    }
+  });
+  el(&quot;rl-filter&quot;).addEventListener(&quot;change&quot;,e=&gt;{filter=e.target.value;active=null;render();});
+  el(&quot;rl-quality-round&quot;).addEventListener(&quot;change&quot;,e=&gt;{qualityRound=e.target.value;qualityPage=0;active=null;render();});
+  el(&quot;rl-quality-side&quot;).addEventListener(&quot;change&quot;,e=&gt;{qualitySide=e.target.value;filter=&quot;all&quot;;qualityPage=0;active=null;render();});
+  render();
+})();
+&lt;/script&gt;
+
+
+
+
+
+&lt;style&gt;
+html, body {
+  scrollbar-width: none !important;
+  
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(() =&gt; {
+  let positioningReady = window.FloatingUIDOM
+    ? Promise.resolve(window.FloatingUIDOM)
+    : null;
+  const loadScript = (src) =&gt; new Promise((resolve, reject) =&gt; {
+    const script = document.createElement(&quot;script&quot;);
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () =&gt; {
+      script.remove();
+      reject(new Error(&quot;Could not load tooltip positioning&quot;));
+    };
+    document.head.appendChild(script);
+  });
+  const loadPositioning = async () =&gt; {
+    const domUrl = &quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;;
+    const preload = document.createElement(&quot;link&quot;);
+    preload.rel = &quot;preload&quot;;
+    preload.as = &quot;script&quot;;
+    preload.href = domUrl;
+    document.head.appendChild(preload);
+    try {
+      if (window.FloatingUICore == null) {
+        await loadScript(&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;);
+      }
+      await loadScript(domUrl);
+      return window.FloatingUIDOM;
+    } finally {
+      preload.remove();
+    }
+  };
+  const getPositioning = () =&gt; positioningReady ??= loadPositioning().catch((error) =&gt; {
+    positioningReady = null;
+    throw error;
+  });
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    const request = positionRequest;
+    void getPositioning().then((positioning) =&gt; {
+      if (request !== positionRequest || !trigger.isConnected) return;
+      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () =&gt; {
+        updatePosition(trigger, floating, positioning);
+      });
+    }).catch(() =&gt; {
+      if (request === positionRequest) closeTooltip(false);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.shadowRoot) listen(node.shadowRoot);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) {
+      if (element.shadowRoot) listen(element.shadowRoot);
+    }
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = '.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]';
+  const disabled = ':disabled,[aria-disabled=&quot;true&quot;]';
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest('[role=&quot;tablist&quot;]').querySelectorAll('[role=&quot;tab&quot;]')) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest('[role=&quot;tablist&quot;]').querySelectorAll('[role=&quot;tab&quot;]'),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll('.nav[role=&quot;tablist&quot;]')) {
+    const selected =
+      list.querySelector('[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]') ??
+      list.querySelector('[role=&quot;tab&quot;].active') ??
+      list.querySelector('[role=&quot;tab&quot;]');
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  }, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown's legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(
+        &quot;pagehide&quot;,
+        () =&gt; {
+          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+          document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+          document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+          window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+          window.removeEventListener(&quot;resize&quot;, sizePicker);
+        },
+        { once: true },
+      );
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  const initialGlobals = {
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>
